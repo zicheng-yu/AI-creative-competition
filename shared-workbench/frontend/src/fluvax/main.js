@@ -3,7 +3,7 @@ import './style.css';
 import { mountChart } from '../charts.js';
 import { html } from '../format.js';
 import { applyReview, canSign, emptyReview, filterRecords, radarChart, reviewMarkdown, sameSnapshot, signReview } from './model.js';
-import { drawer, lineChart, page, renderRecordRows, statusShell } from './view.js';
+import { drawer, headerModeLabel, lineChart, page, renderRecordRows, statusShell } from './view.js';
 
 const root = document.querySelector('#app');
 const apiBase = (import.meta.env.VITE_FLUVAX_API || '/fluvax-api').replace(/\/$/, '');
@@ -58,7 +58,8 @@ function mountActiveChart() {
 function updateModeStatus() {
   const modeEl = document.querySelector('#flu-mode');
   if (modeEl) {
-    modeEl.textContent = state.mode;
+    modeEl.textContent = headerModeLabel(state.mode);
+    modeEl.setAttribute('aria-label', state.mode);
     modeEl.classList.toggle('is-live', state.mode.includes('在线'));
   }
   const metaEl = document.querySelector('.flu-banner-meta');

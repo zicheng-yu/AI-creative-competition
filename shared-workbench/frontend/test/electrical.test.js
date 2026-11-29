@@ -2,12 +2,24 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { unzipSync, strFromU8 } from 'fflate';
+import { displayWorkspaceTitle } from '../src/brand.js';
 import { csv, xlsx } from '../src/electrical/export.js';
 import { bomRows, connected, decodeCommand, editBom } from '../src/electrical/model.js';
+import { shell } from '../src/electrical/view.js';
 
 const readFixture = (id) => JSON.parse(readFileSync(new URL(`../public/electrical/${id}.json`, import.meta.url)));
 const dol = readFixture('EBJS-S-DOL-001').annotation;
 const defect = readFixture('EBJS-D-SEL-001').annotation;
+
+test('review shell and workspace titles use the English product name', () => {
+  assert.match(shell, /ElectronicBOM/);
+  assert.doesNotMatch(shell, /图枢电析|苏算绿枢|流盾智研|ElectroGraph|ElectroicBOM|SuCompute-Opt/);
+  assert.equal(displayWorkspaceTitle({ id: 'electrical', title: '图枢电析' }), 'ElectronicBOM');
+  assert.equal(displayWorkspaceTitle({ id: 'sucompute', title: '苏算绿枢' }), 'SuCompute');
+  assert.equal(displayWorkspaceTitle({ id: 'fluvax', title: '流盾智研' }), 'FluVax-Evidence');
+  assert.equal(displayWorkspaceTitle({ title: 'ElectroGraph' }), 'ElectronicBOM');
+  assert.equal(displayWorkspaceTitle({ id: 'custom', title: '自定义工作区' }), '自定义工作区');
+});
 
 test('propagates a renamed contactor to matching symbols, topology and control references', () => {
   const row = bomRows(dol).find(({tag}) => tag === 'KM1');

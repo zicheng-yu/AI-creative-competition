@@ -291,6 +291,7 @@ main {
   max-width: 1440px;
   margin-inline: auto;
   padding: 0 clamp(16px, 3vw, 40px) 40px;
+  scroll-margin-top: 72px;
 }
 
 /* Unified Sticky 56px App Header */
@@ -311,7 +312,7 @@ main {
   padding-inline: clamp(16px, 3vw, 40px);
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 16px;
 }
 
 .app-brand {
@@ -344,8 +345,9 @@ main {
 .app-nav {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
   min-width: 0;
+  flex: 1 1 auto;
 }
 
 .app-nav a {
@@ -353,7 +355,7 @@ main {
   display: inline-flex;
   align-items: center;
   min-height: 36px;
-  padding: 6px 12px;
+  padding: 6px 10px;
   color: var(--ink-secondary);
   text-decoration: none;
   font-size: var(--text-sm);
@@ -374,8 +376,8 @@ main {
 .app-nav a[aria-current="page"]::after {
   content: "";
   position: absolute;
-  left: 10px;
-  right: 10px;
+  left: 8px;
+  right: 8px;
   bottom: -10px;
   height: 2px;
   background: var(--accent);
@@ -388,6 +390,7 @@ main {
   align-items: center;
   gap: 12px;
   flex: none;
+  min-width: 0;
 }
 
 .app-mode {
@@ -1325,7 +1328,7 @@ dialog::backdrop {
     flex-basis: 100%;
     border-top: 1px solid var(--border-hairline);
     margin-inline: -16px;
-    padding: 0 12px;
+    padding: 0 8px;
     overflow-x: auto;
     scrollbar-width: none;
   }
@@ -1336,7 +1339,7 @@ dialog::backdrop {
 
   .app-nav a {
     min-height: 40px;
-    padding: 0 10px;
+    padding: 0 8px;
     font-size: var(--text-sm);
   }
 
@@ -1346,6 +1349,10 @@ dialog::backdrop {
 
   .drawer[open] {
     animation: fade-in var(--dur-fast) var(--ease-out);
+  }
+
+  main {
+    scroll-margin-top: 112px;
   }
 
   .hub-main {

@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "version": "mock-v1",
   "id": "electrical",
-  "title": "图枢电析",
+  "title": "ElectronicBOM",
   "subtitle": "工业制造赛道",
   "summary": "核对电气图纸解析、设备规格与 BOM，定位需要复审的图纸片段。",
   "sources": [

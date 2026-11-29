@@ -1,4 +1,4 @@
-/* Track 2: 苏算绿枢 / Porcelain & Obsidian Grid Viridian Cartographic Sandbox */
+/* Track 2: SuCompute / Porcelain & Obsidian Grid Viridian Cartographic Sandbox */
 .sucompute {
   --map-load-low: #2b6cb0;
   --map-load-mid: #146b5c;
@@ -63,6 +63,19 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
+}
+
+.global-message code {
+  font-family: inherit;
+  font-weight: 600;
+  padding: 1px 6px;
+  border: 1px solid var(--border-hairline);
+  border-radius: 4px;
+  background: var(--bg-subtle);
+}
+
+.boot-hint {
+  margin: 6px 0 10px;
 }
 
 .global-message,

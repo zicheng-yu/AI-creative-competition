@@ -1,6 +1,6 @@
 # 赛道演示工作台
 
-`shared-workbench/` 提供规则与约束、来源追溯、离线评测和报告导出四个可复用组件。仓库内置图枢电析、苏算绿枢两个样例，用于联调界面与接口。样例数值只用于演示交互。
+`shared-workbench/` 提供规则与约束、来源追溯、离线评测和报告导出四个可复用组件。仓库内置 ElectronicBOM、SuCompute 两个样例，用于联调界面与接口。样例数值只用于演示交互。
 
 ## 本地启动
 
@@ -22,9 +22,9 @@ npm run dev
 
 浏览器访问终端显示的本地地址。Vite 将 `/api` 转发给 FastAPI。前端通过 `npm run build` 构建，也可使用 `npm run preview` 核验构建产物。
 
-## 图枢电析审图工作台
+## ElectronicBOM 审图工作台
 
-从图枢电析工作区点击「打开审图工作台」，也可直接访问 `/electrical.html`。页面自带四张 ElectroBench-JS 样图、已冻结的标注、规则报告和离线评测。选中检测框、拓扑节点或规则告警可以定位同一个器件。BOM 支持按位号、器件、型号、规格筛选，支持修改位号、型号和规格，并下载 Excel、CSV 或 JSON。当前页面会保留各样图工作副本的修改记录，可撤销最近一次更改，刷新页面后从原图重新开始。
+从 ElectronicBOM 工作区点击「打开审图工作台」，也可直接访问 `/electrical.html`。页面自带四张 ElectroBench-JS 样图、已冻结的标注、规则报告和离线评测。选中检测框、拓扑节点或规则告警可以定位同一个器件。BOM 支持按位号、器件、型号、规格筛选，支持修改位号、型号和规格，并下载 Excel、CSV 或 JSON。当前页面会保留各样图工作副本的修改记录，可撤销最近一次更改，刷新页面后从原图重新开始。
 
 上传解析、重新体检及应用修订需要启动工业赛道本地服务。使用包含 [YOU-267 端到端集成代码](https://github.com/zicheng-yu/AI-creative-competition/pull/10) 的 `01-industrial-electrical-bom` 目录。在 `shared-workbench/` 下运行以下命令。
 
@@ -43,7 +43,7 @@ Vite 将 `/electrical-api` 转发到该服务。独立托管静态构建产物�
 
 ## 契约与数据源
 
-工作区主契约为 [workspace.schema.json](workspace.schema.json)（JSON Schema 2020-12），实例字段可参考 [图枢电析样例](backend/fixtures/electrical.json)。接口说明在本地 FastAPI 的 `/docs`。
+工作区主契约为 [workspace.schema.json](workspace.schema.json)（JSON Schema 2020-12），实例字段可参考 [ElectronicBOM 样例](backend/fixtures/electrical.json)。接口说明在本地 FastAPI 的 `/docs`。
 
 | 接口 | 用途 |
 | --- | --- |
@@ -77,9 +77,9 @@ load,line,利用率,%,09:00,先到先服务,49,
 
 CSV 一行一个数据点，要求同一图表中每个系列覆盖同一组坐标。雷达类需要 `maximum`，用来指定该坐标的上限。Markdown、PDF 含来源、校验和评测数值记录，Excel 把三类记录分到不同工作表，CSV 提供平铺的评测数据。
 
-## 苏算绿枢调度沙盘（YOU-272）
+## SuCompute 调度沙盘（YOU-272）
 
-从共用工作台的「苏算绿枢」入口打开沙盘，也可直接访问前端的 `/sucompute.html`。
+从共用工作台的「SuCompute」入口打开沙盘，也可直接访问前端的 `/sucompute.html`。
 
 在 `shared-workbench/frontend/` 内执行：
 
@@ -90,7 +90,7 @@ npm test
 npm run dev
 ```
 
-`sucompute:data` 准备并校验仿真 PR #2 的 9 个 v2 数据文件（固定版本 `4a184f3`）。有同版文件时，可运行 `npm run sucompute:data -- /path/to/frontend_demo_data` 从本地准备。脚本按 SHA-256 校验文件。准备完成后执行 `npm run build` 可产出静态站，浏览器回放从本站加载数据。拓扑先加载，每个场景的 168 小时分片按需读取，审计凭证在打开抽屉时加载。
+`sucompute:data` 准备并校验仿真 PR #2 的 9 个 v2 数据文件（固定版本 `4a184f3`）。有同版文件时，可运行 `npm run sucompute:data -- /path/to/frontend_demo_data` 从本地准备。脚本按 SHA-256 校验文件。准备完成后执行 `npm run build` 可产出静态站，浏览器回放从本站加载数据。拓扑先加载，每个场景的 168 小时分片按需读取。样例审计凭证与首个场景一并读入，打开抽屉时直接展示。
 
 - 地图按拓扑经纬度显示江苏 13 个地市、上海和浙皖两处协同节点。省级调度核心为逻辑控制器。时间轴控制热度、飞线与节点状态。底图为 Natural Earth 5.1.2 中裁剪、简化的省级边界。
 - 四个场景可切换四种策略。六维总指标使用对应回放的 `kpis`，24 小时曲线读当前所选日期的小时数据。飞线代表统计聚合的执行段，样例凭证提供原始 SHA-256，可在审计抽屉展开 16 节点的芯片亲和度与可行性。

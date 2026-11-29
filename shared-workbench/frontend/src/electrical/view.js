@@ -1,19 +1,12 @@
+import { BRAND_MARK, PRODUCT, trackLinks } from '../brand.js';
 import { html } from '../format.js';
 import { bomRows, visibleFindings } from './model.js';
 
-const BRAND_MARK = `<svg class="app-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
-  <rect x="3" y="3" width="11" height="11" rx="1.5"/>
-  <path d="M9 14v5.5a1.5 1.5 0 0 0 1.5 1.5h9a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 19.5 9H14"/>
-</svg>`;
-
 export const shell = `<header class="app-header">
   <div class="app-header-inner">
-    <a class="app-brand" href="./index.html">${BRAND_MARK}<strong class="app-wordmark">图枢电析</strong></a>
+    <a class="app-brand" href="./index.html">${BRAND_MARK}<strong class="app-wordmark">${PRODUCT.electrical}</strong></a>
     <nav class="app-nav" aria-label="赛道切换">
-      <a href="./index.html">总览</a>
-      <a href="./electrical.html" aria-current="page">图枢电析</a>
-      <a href="./sucompute.html">苏算绿枢</a>
-      <a href="./fluvax.html">流盾智研</a>
+      ${trackLinks('electrical.html')}
     </nav>
     <div class="app-actions">
       <span id="source-mode" class="app-mode">ElectroBench-JS</span>

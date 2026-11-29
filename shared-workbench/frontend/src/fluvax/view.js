@@ -1,10 +1,13 @@
+import { BRAND_MARK, PRODUCT, trackLinks } from '../brand.js';
 import { html } from '../format.js';
 import { VIEWS, badge } from './model.js';
 
-const BRAND_MARK = `<svg class="app-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
-  <rect x="3" y="3" width="11" height="11" rx="1.5"/>
-  <path d="M9 14v5.5a1.5 1.5 0 0 0 1.5 1.5h9a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 19.5 9H14"/>
-</svg>`;
+export function headerModeLabel(mode) {
+  if (mode.includes('在线')) return '接口在线';
+  if (mode.includes('不一致')) return '快照不一致';
+  if (mode.includes('未连接') || mode.includes('离线')) return '离线演示';
+  return mode;
+}
 
 export const tierLabel = {
   T1_WET_LAB_ASSAY: 'T1 公开实验记录',
@@ -78,15 +81,12 @@ export function appHeader(mode, theme = 'light') {
   const dark = theme === 'dark';
   return `<header class="app-header">
     <div class="app-header-inner">
-      <a class="app-brand" href="./index.html">${BRAND_MARK}<strong class="app-wordmark">流盾智研</strong></a>
+      <a class="app-brand" href="./index.html">${BRAND_MARK}<strong class="app-wordmark">${PRODUCT.fluvax}</strong></a>
       <nav class="app-nav" aria-label="赛道切换">
-        <a href="./index.html">总览</a>
-        <a href="./electrical.html">图枢电析</a>
-        <a href="./sucompute.html">苏算绿枢</a>
-        <a href="./fluvax.html" aria-current="page">流盾智研</a>
+        ${trackLinks('fluvax.html')}
       </nav>
       <div class="app-actions">
-        <span id="flu-mode" class="app-mode${mode.includes('在线') ? ' is-live' : ''}">${html(mode)}</span>
+        <span id="flu-mode" class="app-mode${mode.includes('在线') ? ' is-live' : ''}" aria-label="${html(mode)}">${html(headerModeLabel(mode))}</span>
         <button id="theme" class="btn-ghost" type="button" aria-pressed="${dark}">${dark ? '切换浅色' : '切换深色'}</button>
       </div>
     </div>

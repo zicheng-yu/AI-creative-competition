@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
-  COMMAND_PRESETS, SCENARIOS, STRATEGIES, comparisonCsv, comparisonMarkdown, createApi, createReplayStore,
+  COMMAND_PRESETS, SCENARIOS, STRATEGIES, STRATEGY_NAMES, comparisonCsv, comparisonMarkdown, createApi, createReplayStore,
   dailyChart, flightsAt, isCrossRegion, ledgerCsv, metricValue, postText, presentReceipt, receiptCandidates,
   slotLabel, validateReplay,
 } from '../src/sucompute/data.js';
@@ -87,7 +87,9 @@ test('exports four same-window strategies from the selected source', () => {
   const md = comparisonMarkdown(runs, 'normal_weekday', 'live', 313, {carbon: .6});
   assert.match(md, /即时运行/);
   assert.match(md, /carbon.*0\.6/);
-  assert.match(md, /SuCompute/);
+  assert.match(md, /^# SuCompute 策略对比/m);
+  assert.equal(STRATEGY_NAMES.SuCompute, 'SuCompute');
+  assert.doesNotMatch(md, /苏算绿枢|图枢电析|流盾智研|SuCompute-Opt/);
   assert.equal(metricValue({ utilization: 0 }, { key: 'utilization', scale: 100, digits: 2 }), '0.00');
 });
 

@@ -110,7 +110,7 @@ class TestTier2HubBoundaries(BaseE2ETest):
 
 
 class TestTier2ElectricalBoundaries(BaseE2ETest):
-    """Tier 2 negative & boundary guards for Track 1 图枢电析 (`electrical.html`)."""
+    """Tier 2 negative & boundary guards for Track 1 ElectronicBOM (`electrical.html`)."""
 
     def test_ELEC_T2_01_duplicate_and_empty_bom_tag_rejected(self) -> None:
         """ELEC-T2-01: Exact duplicate, case-insensitive duplicate, and empty BOM tags are rejected cleanly."""
@@ -392,7 +392,7 @@ class TestTier2ElectricalBoundaries(BaseE2ETest):
 
 
 class TestTier2SuComputeBoundaries(BaseE2ETest):
-    """Tier 2 negative & boundary guards for Track 2 苏算绿枢 (`sucompute.html`)."""
+    """Tier 2 negative & boundary guards for Track 2 SuCompute (`sucompute.html`)."""
 
     def test_SC_T2_01_pue_fault_severity_max_clamped_to_1(self) -> None:
         """SC-T2-01: Fault dialog clamps PUE #fault-severity max='1' (fixing FastAPI le=1 HTTP 422 bug)."""
@@ -547,7 +547,7 @@ class TestTier2SuComputeBoundaries(BaseE2ETest):
 
 
 class TestTier2FluVaxBoundaries(BaseE2ETest):
-    """Tier 2 negative & boundary guards for Track 3 流盾智研 (`fluvax.html`)."""
+    """Tier 2 negative & boundary guards for Track 3 FluVax-Evidence (`fluvax.html`)."""
 
     def test_FV_T2_01_query_keystroke_by_keystroke_ime_focus_and_caret_preserved(self) -> None:
         """FV-T2-01: Typing char-by-char and mid-string editing in #flu-query preserves exact DOM node, focus, and caret."""

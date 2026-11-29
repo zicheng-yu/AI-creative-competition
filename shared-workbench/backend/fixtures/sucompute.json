@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "version": "mock-v1",
   "id": "sucompute",
-  "title": "苏算绿枢",
+  "title": "SuCompute",
   "subtitle": "三苏创新应用赛道",
   "summary": "核对算网离线仿真的调度策略、资源约束和可追溯日志。",
   "sources": [

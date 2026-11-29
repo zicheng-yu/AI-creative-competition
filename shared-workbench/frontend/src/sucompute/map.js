@@ -9,8 +9,8 @@ const LABELS = [
 const LABEL_OFFSETS = {
   南京: [-13, -19], 镇江: [9, 13], 扬州: [-14, -21], 泰州: [10, -18],
   常州: [-21, 17], 无锡: [-16, 22], 苏州: [13, 11], 南通: [12, -14],
-  上海: [13, -9], 安徽芜湖: [-15, 13], 浙江: [12, 7], 连云港: [12, -10],
-  盐城: [12, 3], 徐州: [-14, -16], 宿迁: [-13, 12], 淮安: [9, 11],
+  上海: [14, -12], 安徽芜湖: [-16, 16], 浙江: [14, 16], 连云港: [14, -14],
+  盐城: [14, -16], 徐州: [-14, -16], 宿迁: [-13, 12], 淮安: [9, 14],
 };
 
 const PALETTES = {
@@ -22,7 +22,7 @@ const PALETTES = {
     regionStroke: '#cbd5e1',
     coreFill: '#ffffff',
     coreStroke: '#146b5c',
-    regionLabel: '#647082',
+    regionLabel: '#4e5968',
     flightLocal: '20, 107, 92',
     flightCross: '180, 83, 42',
     capitalStroke: '#146b5c',
@@ -44,7 +44,7 @@ const PALETTES = {
     regionStroke: '#2a3747',
     coreFill: '#1d2b38',
     coreStroke: '#488d80',
-    regionLabel: '#7d8da0',
+    regionLabel: '#9ca7b6',
     flightLocal: '91, 212, 188',
     flightCross: '233, 153, 110',
     capitalStroke: '#7fd6c3',
@@ -166,7 +166,7 @@ export function createDeltaMap(canvas, layer, topology, onSelect) {
     }
 
     ctx.textAlign = 'center';
-    ctx.font = '500 12px "Inter", "Noto Sans CJK SC", "PingFang SC", sans-serif';
+    ctx.font = '500 13px "Inter", "Noto Sans CJK SC", "PingFang SC", sans-serif';
     ctx.fillStyle = palette.regionLabel;
     for (const [text, lon, lat] of LABELS) {
       if (width < 430 && text !== '黄海') continue;
@@ -243,8 +243,8 @@ export function createDeltaMap(canvas, layer, topology, onSelect) {
     const capital = topology.nodes.find((node) => node.city === '南京');
     if (capital && width >= 450) {
       const [x, y] = position(capital.id);
-      const dx = x - 52;
-      const dy = y - 36;
+      const dx = x - 64;
+      const dy = y - 44;
       context.lineWidth = 1;
       context.strokeStyle = palette.capitalStroke;
       context.setLineDash([3, 3]);
@@ -255,7 +255,7 @@ export function createDeltaMap(canvas, layer, topology, onSelect) {
       context.setLineDash([]);
       context.strokeRect(dx - 3.5, dy - 3.5, 7, 7);
       context.textAlign = 'right';
-      context.font = '500 12px "Inter", "Noto Sans CJK SC", "PingFang SC", sans-serif';
+      context.font = '500 13px "Inter", "Noto Sans CJK SC", "PingFang SC", sans-serif';
       context.fillStyle = palette.capitalText;
       context.fillText('省级调度核心', dx - 8, dy + 4);
     }
@@ -291,7 +291,7 @@ export function createDeltaMap(canvas, layer, topology, onSelect) {
       if (!drawn) continue;
       const [dx, dy] = LABEL_OFFSETS[node.city] ?? [8, -8];
       context.textAlign = dx < 0 ? 'right' : 'left';
-      context.font = `${node.id === selected ? 700 : 500} ${width < 430 ? 11 : 12}px "Inter", "Noto Sans CJK SC", "PingFang SC", sans-serif`;
+      context.font = `${node.id === selected ? 700 : 500} 13px "Inter", "Noto Sans CJK SC", "PingFang SC", sans-serif`;
       context.lineWidth = 3.2;
       context.lineJoin = 'round';
       context.strokeStyle = palette.cityHalo;

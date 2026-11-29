@@ -7,7 +7,7 @@ export const SCENARIOS = Object.freeze({
 
 export const STRATEGIES = ['RR-Local', 'Least-Loaded', 'Cost-First', 'SuCompute'];
 export const STRATEGY_NAMES = {
-  'RR-Local': '就近轮询', 'Least-Loaded': '最低负载', 'Cost-First': '成本优先', SuCompute: '苏算绿枢',
+  'RR-Local': '就近轮询', 'Least-Loaded': '最低负载', 'Cost-First': '成本优先', SuCompute: 'SuCompute',
 };
 
 export const METRICS = [
@@ -210,7 +210,7 @@ export function comparisonCsv(runs, scenario, mode, seed, day) {
 
 export function comparisonMarkdown(runs, scenario, mode, seed, weights) {
   const lines = [
-    '# 苏算绿枢策略对比', '',
+    '# SuCompute 策略对比', '',
     `场景 ${SCENARIOS[scenario]} · 种子 ${seed} · 仿真 ${runs.SuCompute.hourly.length} 小时`,
     mode === 'live' ? '来源：本机仿真接口即时运行。' : '来源：SuCompute v2 固定仿真回放。', '',
   ];

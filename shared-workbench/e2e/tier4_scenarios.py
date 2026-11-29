@@ -280,7 +280,7 @@ class TestTier4Scenarios(BaseE2ETest):
             page.locator("#export-md").click()
         _, m_bytes = read_download_bytes(dl_md.value)
         m_txt = m_bytes.decode("utf-8")
-        self.assertIn("苏算绿枢", m_txt)
+        self.assertIn("# SuCompute 策略对比", m_txt)
         self.assertNotIn("—", m_txt)
 
         # Fault dialog PUE max=1 verification

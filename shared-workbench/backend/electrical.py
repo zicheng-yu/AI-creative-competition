@@ -19,7 +19,7 @@ from starlette.concurrency import run_in_threadpool
 MAX_BYTES = 10 * 1024 * 1024
 EXTENSIONS = {".dxf", ".pdf", ".png"}
 DEFAULT_PIPELINE = Path(__file__).resolve().parents[2] / "01-industrial-electrical-bom"
-app = FastAPI(title="图枢电析审图接口", version="1.0.0")
+app = FastAPI(title="ElectronicBOM 审图接口", version="1.0.0")
 
 
 @lru_cache(maxsize=1)

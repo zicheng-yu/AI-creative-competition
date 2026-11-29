@@ -298,7 +298,7 @@ class TestTier3CrossPage(BaseE2ETest):
 
 
 class TestTier3Electrical(BaseE2ETest):
-    """Tier 3 multi-step pairwise workflows for Track 1 图枢电析 (`electrical.html`)."""
+    """Tier 3 multi-step pairwise workflows for Track 1 ElectronicBOM (`electrical.html`)."""
 
     def test_ELEC_T3_01_sel_triage_clause_fix_copilot_filter_undo_eval_roundtrip(self) -> None:
         """ELEC-T3-01: Full EBJS-D-SEL-001 triage -> clause -> fix preview -> Copilot -> filter -> dirty block -> undo -> eval."""
@@ -546,7 +546,7 @@ class TestTier3Electrical(BaseE2ETest):
 
 
 class TestTier3SuCompute(BaseE2ETest):
-    """Tier 3 multi-step pairwise workflows for Track 2 苏算绿枢 (`sucompute.html`)."""
+    """Tier 3 multi-step pairwise workflows for Track 2 SuCompute (`sucompute.html`)."""
 
     def test_SC_T3_01_fault_stress_nantong_pue_jump_audit_cost_first_exports(self) -> None:
         """SC-T3-01: fault_stress -> Nantong -> #jump-fault (hr 74 PUE) -> audit matrix -> Cost-First PUE chart -> exports."""
@@ -708,7 +708,7 @@ class TestTier3SuCompute(BaseE2ETest):
 
 
 class TestTier3FluVax(BaseE2ETest):
-    """Tier 3 multi-step pairwise workflows for Track 3 流盾智研 (`fluvax.html`)."""
+    """Tier 3 multi-step pairwise workflows for Track 3 FluVax-Evidence (`fluvax.html`)."""
 
     def test_FV_T3_01_filter_ime_drawer_q3_trace_signoff_export_reset_journey(self) -> None:
         """FV-T3-01: Filter T1 + char-by-char '3GBN' -> drawer Escape -> Q3 trace -> signoff -> export -> reset."""

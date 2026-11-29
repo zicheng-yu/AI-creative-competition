@@ -466,14 +466,15 @@ async function boot() {
     const nodes = topology.nodes.map((node) => `<option value="${node.id}">${html(node.city)}</option>`).join('');
     $('node-select').innerHTML = $('fault-node').innerHTML = nodes;
     map = createDeltaMap($('network-map'), $('node-targets'), topology, (id) => { state.node = id; renderFrame(); });
-    state.runs = await store.scene(index, state.scene);
+    const [runs] = await Promise.all([store.scene(index, state.scene), store.receipts()]);
+    state.runs = runs;
     $('dashboard').hidden = false;
     renderRun();
     $('boot').hidden = true;
     $('export-csv').disabled = $('export-md').disabled = false;
     void store.faults().then((events) => { state.faults = events; if (state.runs) renderFrame(); }).catch(() => {});
   } catch (error) {
-    $('boot').innerHTML = `<p>${html(error.message)} 请在前端目录运行 <code>npm run sucompute:data</code> 后刷新页面。</p><button class="btn-ghost quiet" type="button" id="reload">刷新回放</button>`;
+    $('boot').innerHTML = `<p>${html(error.message)}</p><p class="boot-hint">在前端目录运行 <code>npm run sucompute:data</code>，然后刷新页面。</p><button class="btn-ghost quiet" type="button" id="reload">刷新回放</button>`;
     $('reload').addEventListener('click', () => location.reload());
   }
 }

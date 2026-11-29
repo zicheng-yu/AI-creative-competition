@@ -227,7 +227,7 @@ class TestTier1Hub(BaseE2ETest):
         goto_hub(page)
 
         page.wait_for_function(
-            "() => (document.getElementById('workspace-title')?.textContent || '').includes('图枢电析')",
+            "() => (document.getElementById('workspace-title')?.textContent || '').includes('ElectronicBOM')",
             timeout=8000,
         )
         chart_state = page.evaluate(JS_CANVAS_STATE, "#chart canvas")
@@ -238,7 +238,7 @@ class TestTier1Hub(BaseE2ETest):
         # Switch workspace to sucompute
         page.locator('[data-workspace="sucompute"]').first.click()
         page.wait_for_function(
-            "() => (document.getElementById('workspace-title')?.textContent || '').includes('苏算绿枢')",
+            "() => (document.getElementById('workspace-title')?.textContent || '').includes('SuCompute')",
             timeout=8000,
         )
         chart_su = page.evaluate(JS_CANVAS_STATE, "#chart canvas")
@@ -281,12 +281,12 @@ class TestTier1Hub(BaseE2ETest):
 
 
 # ===========================================================================
-# Track 1: 图枢电析 (electrical.html) — 16 Tests (ELEC_T1_01..16)
+# Track 1: ElectronicBOM (electrical.html) — 16 Tests (ELEC_T1_01..16)
 # ===========================================================================
 
 
 class TestTier1Electrical(BaseE2ETest):
-    """Tier 1 feature coverage for Track 1 图枢电析 (`electrical.html`, F8-F13)."""
+    """Tier 1 feature coverage for Track 1 ElectronicBOM (`electrical.html`, F8-F13)."""
 
     def test_ELEC_T1_01_architectural_shell_and_immediate_workspace(self) -> None:
         """ELEC-T1-01: Unified sticky 56px header, immediate CAD workspace above fold, and zero legacy eyebrows."""
@@ -836,12 +836,12 @@ class TestTier1Electrical(BaseE2ETest):
 
 
 # ===========================================================================
-# Track 2: 苏算绿枢 (sucompute.html) — 14 Tests (SC_T1_01..14)
+# Track 2: SuCompute (sucompute.html) — 14 Tests (SC_T1_01..14)
 # ===========================================================================
 
 
 class TestTier1SuCompute(BaseE2ETest):
-    """Tier 1 feature coverage for Track 2 苏算绿枢 (`sucompute.html`, F14-F17)."""
+    """Tier 1 feature coverage for Track 2 SuCompute (`sucompute.html`, F14-F17)."""
 
     def test_SC_T1_01_offline_boot_and_unified_architectural_shell(self) -> None:
         """SC-T1-01: Offline 168h replay boots cleanly inside unified 56px header with zero eyebrows/fake dots."""
@@ -857,7 +857,7 @@ class TestTier1SuCompute(BaseE2ETest):
         self.assertTrue(hdr["ok"])
         self.assertLessEqual(hdr["height"], 68.0, f"Track 2 header too tall: {hdr}")
         self.assertLessEqual(hdr["navTopDelta"], 4.0, f"Track 2 nav wrapped: {hdr}")
-        self.assertIn("苏算绿枢", hdr["brandText"])
+        self.assertIn("SuCompute", hdr["brandText"])
         self.assertEqual(len(hdr["currentLinks"]), 1)
         self.assertEqual(hdr["currentLinks"][0]["resolved"], "/sucompute.html")
         self.assertTrue(page.locator("#theme").is_visible())
@@ -906,7 +906,7 @@ class TestTier1SuCompute(BaseE2ETest):
             ("RR-Local", 0, "就近轮询", "62.58"),
             ("Least-Loaded", 1, "最低负载", "60.79"),
             ("Cost-First", 2, "成本优先", "68.83"),
-            ("SuCompute", 3, "苏算绿枢", "80.18"),
+            ("SuCompute", 3, "SuCompute", "80.18"),
         ]
         for strat, row_idx, zh_name, util in expected:
             page.locator("#strategy").select_option(strat)
@@ -1060,7 +1060,7 @@ class TestTier1SuCompute(BaseE2ETest):
         rows = page.locator("#comparison table.strategy-table tbody tr")
         self.assertEqual(rows.count(), 4)
         table_txt = page.locator("#comparison").inner_text()
-        for strat_zh in ("就近轮询", "最低负载", "成本优先", "苏算绿枢"):
+        for strat_zh in ("就近轮询", "最低负载", "成本优先", "SuCompute"):
             self.assertIn(strat_zh, table_txt)
 
         dot_colors = page.evaluate(
@@ -1138,7 +1138,7 @@ class TestTier1SuCompute(BaseE2ETest):
         md_name, md_bytes = read_download_bytes(dl_md.value)
         self.assertEqual(md_name, "sucompute-normal_weekday.md")
         md_text = md_bytes.decode("utf-8")
-        for tok in ("# 苏算绿枢策略对比", "常规工作日", "种子 313", "168 小时", "| --- |", "SuCompute", "RR-Local"):
+        for tok in ("# SuCompute 策略对比", "常规工作日", "种子 313", "168 小时", "| --- |", "SuCompute", "RR-Local"):
             self.assertIn(tok, md_text)
         errors.assert_clean(self)
 
@@ -1249,12 +1249,12 @@ class TestTier1SuCompute(BaseE2ETest):
 
 
 # ===========================================================================
-# Track 3: 流盾智研 (fluvax.html) — 14 Tests (FV_T1_01..14)
+# Track 3: FluVax-Evidence (fluvax.html) — 14 Tests (FV_T1_01..14)
 # ===========================================================================
 
 
 class TestTier1FluVax(BaseE2ETest):
-    """Tier 1 feature coverage for Track 3 流盾智研 (`fluvax.html`, F18-F24)."""
+    """Tier 1 feature coverage for Track 3 FluVax-Evidence (`fluvax.html`, F18-F24)."""
 
     def test_FV_T1_01_unified_shell_theme_sync_boundary_and_version(self) -> None:
         """FV-T1-01: Unified header, synced theme toggle, eyebrow-free H1, dataset version, and verbatim boundary."""
@@ -1266,7 +1266,7 @@ class TestTier1FluVax(BaseE2ETest):
         self.assertTrue(hdr["ok"])
         self.assertLessEqual(hdr["height"], 68.0, f"Track 3 header too tall: {hdr}")
         self.assertLessEqual(hdr["navTopDelta"], 4.0)
-        self.assertIn("流盾智研", hdr["brandText"])
+        self.assertIn("FluVax-Evidence", hdr["brandText"])
         self.assertEqual(len(hdr["currentLinks"]), 1)
         self.assertEqual(hdr["currentLinks"][0]["resolved"], "/fluvax.html")
 

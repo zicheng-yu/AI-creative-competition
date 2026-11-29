@@ -1,4 +1,5 @@
 import './style.css';
+import { BRAND_MARK, PRODUCT, displayWorkspaceTitle, trackLinks } from './brand.js';
 import { mountChart } from './charts.js';
 import { benchmarkPanel, evidenceDetails, evidencePanel, findingsPanel, reportPanel } from './components.js';
 import { html } from './format.js';
@@ -10,7 +11,7 @@ const TRACKS = [
   {
     id: 'electrical',
     href: './electrical.html',
-    title: '图枢电析',
+    title: PRODUCT.electrical,
     domain: '工业制造 · 电气图纸解析与 BOM 审图',
     summary: '内置四张配电原理样图，支持图纸定位、回路拓扑联动、在线 BOM 编辑与离线评测。',
     action: '进入审图工作台',
@@ -18,7 +19,7 @@ const TRACKS = [
   {
     id: 'sucompute',
     href: './sucompute.html',
-    title: '苏算绿枢',
+    title: PRODUCT.sucompute,
     domain: '算力调度 · 长三角算网协同沙盘',
     summary: '内置 16 节点 168 小时仿真回放，支持多场景策略对比、故障溯源与碳减排凭证审计。',
     action: '进入算网沙盘',
@@ -26,17 +27,12 @@ const TRACKS = [
   {
     id: 'fluvax',
     href: './fluvax.html',
-    title: '流盾智研',
+    title: PRODUCT.fluvax,
     domain: '循证科研 · 流感免疫原证据工作台',
     summary: '内置已审核证据快照，支持多维证据对比、循证问答溯源与专家人机签批导出。',
     action: '进入证据工作台',
   },
 ];
-
-const BRAND_MARK = `<svg class="app-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
-  <rect x="3" y="3" width="11" height="11" rx="1.5"/>
-  <path d="M9 14v5.5a1.5 1.5 0 0 0 1.5 1.5h9a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 19.5 9H14"/>
-</svg>`;
 
 const state = {
   theme: localStorage.getItem('workbench-theme') === 'dark' ? 'dark' : 'light',
@@ -170,10 +166,7 @@ function render() {
       <div class="app-header-inner">
         <a class="app-brand" href="./index.html">${BRAND_MARK}<strong class="app-wordmark">赛道演示工作台</strong></a>
         <nav class="app-nav" aria-label="赛道切换">
-          <a href="./index.html" aria-current="page">总览</a>
-          <a href="./electrical.html">图枢电析</a>
-          <a href="./sucompute.html">苏算绿枢</a>
-          <a href="./fluvax.html">流盾智研</a>
+          ${trackLinks('index.html')}
         </nav>
         <div class="app-actions">
           <span id="hub-mode" class="app-mode${data ? ' is-live' : ''}">${html(modeText())}</span>
@@ -201,12 +194,12 @@ function render() {
       <section class="hub-workspace" aria-labelledby="workspace-title">
         <div class="hub-workspace-bar">
           <div>
-            <h2 id="workspace-title">${data ? html(data.title) : '共用评测与追溯联调'}</h2>
+            <h2 id="workspace-title">${data ? html(displayWorkspaceTitle(data)) : '共用评测与追溯联调'}</h2>
             <p class="hub-workspace-meta">${html(workspaceMeta)}</p>
           </div>
           <div class="hub-toolbar">
             ${state.list.length ? `<div class="segmented" role="group" aria-label="切换共用工作区">
-              ${state.list.map((item) => `<button type="button" data-workspace="${html(item.id)}" aria-pressed="${item.id === state.id}" aria-current="${item.id === state.id ? 'page' : 'false'}">${html(item.title)}</button>`).join('')}
+              ${state.list.map((item) => `<button type="button" data-workspace="${html(item.id)}" aria-pressed="${item.id === state.id}" aria-current="${item.id === state.id ? 'page' : 'false'}">${html(displayWorkspaceTitle(item))}</button>`).join('')}
             </div>` : ''}
             <div class="segmented mode" role="group" aria-label="数据模式">
               <button type="button" data-mode="mock" aria-pressed="${state.mode === 'mock'}">样例</button>

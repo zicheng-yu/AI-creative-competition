@@ -55,6 +55,10 @@ test('offline demo carries the boundary, version, and no upload path', () => {
   });
   assert.match(html, /数据版本 fluevidence-v1\.1/);
   assert.match(html, /证据工作台/);
+  assert.match(html, /FluVax-Evidence/);
+  assert.match(html, /ElectronicBOM/);
+  assert.match(html, /SuCompute/);
+  assert.doesNotMatch(html, /流盾智研|图枢电析|苏算绿枢|ElectroGraph|SuCompute-Opt/);
   assert.doesNotMatch(html, /type="file"/);
   assert.doesNotMatch(readFileSync(new URL('../src/fluvax/main.js', import.meta.url), 'utf8'), /type="file"|upload/i);
 });
