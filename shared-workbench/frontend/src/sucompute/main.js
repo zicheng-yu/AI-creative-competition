@@ -23,7 +23,7 @@ const state = {
   animation: false, theme: localStorage.getItem(themeStorage) === 'dark' ? 'dark' : 'light',
   auditSource: 'sample', auditReceipts: [], focusTask: null,
 };
-let map, clock, disposeChart, chartKey, sceneSequence = 0, auditSequence = 0, busy = false, auditTrigger;
+let map, clock, disposeChart, chartKey, sceneSequence = 0, auditSequence = 0, busy = false, auditTrigger, faultTrigger;
 
 function status(text, type = '') {
   $('operation').textContent = text;
@@ -43,9 +43,12 @@ function getConfig() {
 }
 
 function applyTheme() {
+  const dark = state.theme === 'dark';
   document.documentElement.dataset.theme = state.theme;
-  $('theme').textContent = state.theme === 'dark' ? '切换浅色' : '切换深色';
-  $('theme').setAttribute('aria-pressed', String(state.theme === 'dark'));
+  $('theme').textContent = dark ? '切换浅色' : '切换深色';
+  $('theme').setAttribute('aria-pressed', String(dark));
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', dark ? '#0d1014' : '#f6f7f9');
 }
 
 function setPlaying(on) {
@@ -76,7 +79,7 @@ function renderTrend() {
   disposeChart?.();
   const charts = TREND_KEYS.map((metric) => dailyChart(state.runs, day, metric));
   const selected = charts.find((chart) => chart.id === state.metric);
-  $('delta-chart').innerHTML = benchmarkPanel(charts, selected, `${DAYS[day]} · ${modeName()}`);
+  $('delta-chart').innerHTML = benchmarkPanel(charts, selected, { context: `${DAYS[day]} · ${modeName()}`, headingTag: 'h3' });
   disposeChart = mountChart($('chart'), selected, state.theme === 'dark');
 }
 
@@ -103,13 +106,13 @@ function renderFrame() {
   $('node-kind').textContent = node.external ? '省外协同枢纽' : '江苏地市节点';
   const values = [
     ['装机负载', decimal(row.utilization?.[node.id] * 100) + '%'],
-    ['实时 PUE', row.pue?.[node.id] > 0 ? decimal(row.pue[node.id], 3) : '—'],
-    ['绿电消纳', row.pue?.[node.id] > 0 ? decimal(row.green_share?.[node.id] * 100) + '%' : '—'],
+    ['实时 PUE', row.pue?.[node.id] > 0 ? decimal(row.pue[node.id], 3) : '--'],
+    ['绿电消纳', row.pue?.[node.id] > 0 ? decimal(row.green_share?.[node.id] * 100) + '%' : '--'],
     ['可用容量', decimal(row.health?.[node.id] * 100) + '%'],
   ];
   $('node-stats').innerHTML = values.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('');
   $('node-fault').innerHTML = visibleFault
-    ? faultSummary(visibleFault, state.topology) : `<div class="node-capacity">${node.external ? '独立计量' : node.centres + ' 座算力中心'}<span>${decimal(node.peak_eflops)} EFlops 装机</span></div>`;
+    ? faultSummary(visibleFault, state.topology) : `<div class="node-capacity tabular">${node.external ? '独立计量' : node.centres + ' 座算力中心'}<span>${decimal(node.peak_eflops)} EFlops 装机</span></div>`;
   const count = renderRoutes($('routes'), flights, state.topology, state.node, state.mode === 'live');
   $('route-count').textContent = `${count} 条汇总链路`;
   map.update({ nodes: row, selected: node.id, flights, alarm: state.pendingFaultNode ?? customNode?.id ?? (visibleFault ? node.id : null), playing: state.animation });
@@ -292,7 +295,7 @@ async function sendCommand(input) {
       state.previewReceipt = receipt;
       state.focusTask = receipt?.task_id ?? null;
       state.auditSource = 'api';
-      $('command-result').innerHTML = `<h3>调度归因</h3>${paragraphs(result.summary)}${result.global_summary ? `<h3>全局</h3>${paragraphs(result.global_summary)}` : ''}${receipt ? '<button type="button" class="s-button outline" data-preview-audit="task">在审计抽屉中查看该任务</button>' : ''}`;
+      $('command-result').innerHTML = `<h3>调度归因</h3>${paragraphs(result.summary)}${result.global_summary ? `<h3>全局</h3>${paragraphs(result.global_summary)}` : ''}${receipt ? '<button type="button" class="btn-ghost quiet" data-preview-audit="task">在审计抽屉中查看该任务</button>' : ''}`;
     }
   } catch (error) {
     if (turn === sceneSequence) $('command-result').textContent = error.message;
@@ -306,8 +309,8 @@ function syncFaultType() {
   const severity = $('fault-severity');
   severity.disabled = choice === 'outage';
   severity.value = choice === 'outage' ? '1' : '0.3';
-  severity.max = choice === 'pue' ? '3' : '1';
-  $('fault-unit').textContent = choice === 'pue' ? 'PUE 增量，0–3' : choice === 'outage' ? '全部容量离线' : '容量损失比例，0–1';
+  severity.max = '1';
+  $('fault-unit').textContent = choice === 'pue' ? 'PUE 增量，0-1' : choice === 'outage' ? '全部容量离线' : '容量损失比例，0-1';
 }
 
 async function injectFault(event) {
@@ -346,7 +349,7 @@ async function injectFault(event) {
 }
 
 function download(body, filename, contentType) {
-  const url = URL.createObjectURL(new Blob([body], {type: contentType}));
+  const url = URL.createObjectURL(new Blob([body], { type: contentType }));
   const anchor = document.createElement('a');
   anchor.href = url;
   anchor.download = filename;
@@ -358,6 +361,7 @@ $('theme').addEventListener('click', () => {
   state.theme = state.theme === 'dark' ? 'light' : 'dark';
   localStorage.setItem(themeStorage, state.theme);
   applyTheme();
+  map?.repaintTheme();
   if (state.runs) renderFrame();
 });
 $('strategy').addEventListener('change', (event) => { state.strategy = event.target.value; renderRun(); });
@@ -383,10 +387,15 @@ $('audit-dialog').addEventListener('change', (event) => {
     void openAudit(Number(event.target.value));
   }
 });
-$('open-inject').addEventListener('click', () => {
+$('open-inject').addEventListener('click', (event) => {
+  faultTrigger = event.currentTarget;
   $('fault-node').value = state.node;
+  syncFaultType();
   $('fault-status').textContent = '按 24 小时独立重算，故障时点沿用当前选中的小时。';
   $('fault-dialog').showModal();
+});
+$('fault-dialog').addEventListener('close', () => {
+  faultTrigger?.focus();
 });
 $('fault-kind').addEventListener('change', syncFaultType);
 $('fault-form').addEventListener('submit', injectFault);
@@ -399,6 +408,12 @@ $('export-md').addEventListener('click', () => {
 });
 
 root.addEventListener('click', (event) => {
+  const dialog = event.target instanceof HTMLDialogElement ? event.target : null;
+  if (dialog && dialog.open) {
+    const rect = dialog.getBoundingClientRect();
+    const outside = event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom;
+    if (outside) { dialog.close(); return; }
+  }
   const target = event.target.closest('button');
   if (!target) return;
   const { scene, chart, task, close, command, ledger, previewAudit } = target.dataset;
@@ -415,10 +430,10 @@ root.addEventListener('click', (event) => {
     void sendCommand(command);
   }
   if (previewAudit && state.previewReceipt) {
-    const dialog = $('audit-dialog');
-    if (!dialog.open) dialog.showModal();
+    const dialogEl = $('audit-dialog');
+    if (!dialogEl.open) dialogEl.showModal();
     state.auditReceipts = [state.previewReceipt];
-    dialog.innerHTML = auditShell([state.previewReceipt.task_id], state.previewReceipt.task_id, auditBody(state.previewReceipt, state.topology));
+    dialogEl.innerHTML = auditShell([state.previewReceipt.task_id], state.previewReceipt.task_id, auditBody(state.previewReceipt, state.topology));
   }
   if (ledger === 'csv') void exportLedger();
   if (ledger === 'api') {
@@ -458,7 +473,7 @@ async function boot() {
     $('export-csv').disabled = $('export-md').disabled = false;
     void store.faults().then((events) => { state.faults = events; if (state.runs) renderFrame(); }).catch(() => {});
   } catch (error) {
-    $('boot').innerHTML = `<p>${html(error.message)} 请在前端目录运行 <code>npm run sucompute:data</code> 后刷新页面。</p><button class="s-button outline" type="button" id="reload">刷新回放</button>`;
+    $('boot').innerHTML = `<p>${html(error.message)} 请在前端目录运行 <code>npm run sucompute:data</code> 后刷新页面。</p><button class="btn-ghost quiet" type="button" id="reload">刷新回放</button>`;
     $('reload').addEventListener('click', () => location.reload());
   }
 }

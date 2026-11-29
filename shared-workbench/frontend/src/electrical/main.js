@@ -54,7 +54,11 @@ function board() { return state.work?.page; }
 
 function applyTheme() {
   document.documentElement.dataset.theme = state.theme;
-  $('theme').textContent = state.theme === 'dark' ? '切换浅色' : '切换深色';
+  const dark = state.theme === 'dark';
+  $('theme').textContent = dark ? '切换浅色' : '切换深色';
+  $('theme').setAttribute('aria-pressed', String(dark));
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', dark ? '#0d1014' : '#f6f7f9');
 }
 
 function activate(page) {
@@ -97,7 +101,7 @@ async function loadUpload(file) {
   const turn = ++sequence;
   notice(`正在解析 ${file.name} 的器件、拓扑和规则检查…`);
   try {
-    const parameters = new URLSearchParams({filename: file.name});
+    const parameters = new URLSearchParams({ filename: file.name });
     const page = await api('parse', file, '?' + parameters);
     if (sequence !== turn) return;
     activate({ ...page, id: 'upload-' + turn });
@@ -115,13 +119,13 @@ function select(id, scroll = false, keepFinding = false) {
   state.selected = id;
   if (!keepFinding) { state.located = new Set(); state.found = null; }
   render();
-  if (focusData) root.querySelector(`[${focusData}="${CSS.escape(id)}"]`)?.focus({preventScroll: true});
-  if (scroll) root.querySelector(`[data-symbol="${CSS.escape(id)}"].symbol-box`)?.scrollIntoView({block:'nearest',inline:'nearest'});
+  if (focusData) root.querySelector(`[${focusData}="${CSS.escape(id)}"]`)?.focus({ preventScroll: true });
+  if (scroll) root.querySelector(`[data-symbol="${CSS.escape(id)}"].symbol-box`)?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
 }
 
 function applyPage(page, reason, changes, dirty, preserveBom = false) {
   const current = state.work;
-  current.history.push({page: current.page, dirty: current.dirty});
+  current.history.push({ page: current.page, dirty: current.dirty });
   current.page = page;
   current.revision++;
   current.dirty = dirty;
@@ -139,7 +143,9 @@ function renderTopology() {
   const device = model.annotation.instances.find((item) => item.id === state.selected);
   const count = model.annotation.netlist?.edges?.length ?? 0;
   $('graph-count').textContent = `${count} 条连线`;
-  $('device-detail').innerHTML = device ? `<div><strong>${html(device.tag || device.class_code)}</strong><span>${html(device.specs?.model || device.class_code)} · ${html(device.specs?.spec || '规格待核对')}</span></div><small>上游 ${connections.upstream.length} · 下游 ${connections.downstream.length}${device.layout_pending ? ' · 待布点' : ''}</small>` : '<p class="small-empty">选择图纸里的一个器件。</p>';
+  $('device-detail').innerHTML = device
+    ? `<div class="device-identity"><strong>${html(device.tag || device.class_code)}</strong><span>${html(device.specs?.model || device.class_code)} · ${html(device.specs?.spec || '规格待核对')}</span></div><span class="device-links tabular">上游 ${connections.upstream.length} · 下游 ${connections.downstream.length}${device.layout_pending ? ' · 待布点' : ''}</span>`
+    : '<p class="small-empty">选择图纸里的一个器件。</p>';
 }
 
 function render(preserveBom = false) {
@@ -164,7 +170,7 @@ function render(preserveBom = false) {
   $('check-meta').textContent = input.dirty ? '工作副本已更改，待重新体检。' : `${counts.error ?? 0} 严重 / ${counts.warning ?? 0} 警告 / ${counts.pass ?? 0} 通过`;
   $('checks').innerHTML = renderChecks(model.checks, $('severity').value, state.found);
   $('undo').disabled = !input.history.length;
-  $('log').innerHTML = input.log.length ? input.log.map((entry) => `<div class="log-line"><span>${html(entry.timestamp.toLocaleTimeString('zh-CN'))}</span><div><strong>${html(entry.reason)}</strong><p>${entry.changes.map((change) => `${html(change.tag || change.id)} ${html(change.field)}：${html(change.before || '空')} → ${html(change.after || '空')}`).join('；')}</p></div></div>`).join('') : '<p class="small-empty">本工作副本暂无更改。</p>';
+  $('log').innerHTML = input.log.length ? input.log.map((entry) => `<div class="log-line"><span class="tabular">${html(entry.timestamp.toLocaleTimeString('zh-CN'))}</span><div><strong>${html(entry.reason)}</strong><p>${entry.changes.map((change) => `${html(change.tag || change.id)} ${html(change.field)}：${html(change.before || '空')} → ${html(change.after || '空')}`).join('；')}</p></div></div>`).join('') : '<p class="small-empty">本工作副本暂无更改。</p>';
 }
 
 function renderBomTable() {
@@ -200,10 +206,10 @@ async function recalculate(repair) {
   const input = current.page.annotation;
   operation = true;
   $('recheck').disabled = true;
-  if (repair) $('apply-fix').disabled = true;
+  if (repair && $('apply-fix')) $('apply-fix').disabled = true;
   try {
-    const payload = {annotation: input};
-    if (repair) payload.finding = {rule_id: previewFinding.rule_id, instance_ids: previewFinding.instance_ids};
+    const payload = { annotation: input };
+    if (repair) payload.finding = { rule_id: previewFinding.rule_id, instance_ids: previewFinding.instance_ids };
     const result = await api(repair ? 'repair' : 'check', payload);
     if (state.work !== current || current.revision !== version) return;
     if (repair) {
@@ -212,7 +218,7 @@ async function recalculate(repair) {
       $('fix-dialog').close();
       notice('已更新工作副本并重新体检。', 'success');
     } else {
-      Object.assign(current, {page: { ...current.page, ...result }, dirty: false, revision: version + 1});
+      Object.assign(current, { page: { ...current.page, ...result }, dirty: false, revision: version + 1 });
       render();
       notice('当前工作副本已重新体检。', 'success');
     }
@@ -233,11 +239,11 @@ function openFix(position, trigger) {
   dialogTrigger = trigger;
   const suggestion = previewFinding.fix_suggestion;
   const items = new Map(board().annotation.instances.map((item) => [item.id, item]));
-  $('fix-content').innerHTML = `<div class="card-head"><h2 id="fix-title">规则修订预览</h2><button class="soft-button" type="button" data-close="fix" aria-label="关闭修订">×</button></div><div class="fix-details"><p>${html(suggestion.action)}</p><ul>${suggestion.operations.map((op) => {
+  $('fix-content').innerHTML = `<div class="drawer-header"><h2 id="fix-title">规则修订预览</h2><button class="btn-ghost quiet icon-button" type="button" data-close="fix" aria-label="关闭修订">×</button></div><div class="fix-details"><p>${html(suggestion.action)}</p><ul>${suggestion.operations.map((op) => {
     const label = items.get(op.id || op.target)?.tag || '清单';
     const detail = op.values ? Object.entries(op.values).map(([key, val]) => key + '→' + val).join('；') : op.instance ? '串联器件 ' + op.instance.tag + '（待布点）' : '重建物料清单';
     return `<li>${html(label)} · ${html(detail)}</li>`;
-  }).join('')}</ul><p>修订只写入当前审图副本。</p><p id="fix-message" role="status"></p><button id="apply-fix" class="primary-button" type="button">应用到工作副本并复检</button></div>`;
+  }).join('')}</ul><p class="fix-note">修订只写入当前审图副本。</p><p id="fix-message" role="status"></p><button id="apply-fix" class="btn-primary" type="button">应用到工作副本并复检</button></div>`;
   $('fix-dialog').showModal();
 }
 
@@ -276,11 +282,17 @@ function voice() {
   if (!Constructor) { $('command-result').textContent = '当前浏览器没有语音识别能力。可以继续输入文字指令。'; return; }
   const recognition = new Constructor();
   recognition.lang = 'zh-CN';
-  recognition.onstart = () => { $('voice').textContent = '结束语音'; $('voice').setAttribute('aria-pressed','true'); };
+  recognition.onstart = () => { $('voice').textContent = '结束语音'; $('voice').setAttribute('aria-pressed', 'true'); $('command-result').textContent = '语音识别已启动，请说出审图指令。'; };
   recognition.onresult = (event) => { $('command').value = event.results[0][0].transcript; $('command-result').textContent = '已转写，请确认后执行指令。'; };
-  recognition.onerror = () => { $('command-result').textContent = '语音不可用或未授权。可输入文字指令。'; };
-  recognition.onend = () => { state.activeSpeech = null; $('voice').textContent = '语音输入'; $('voice').setAttribute('aria-pressed','false'); };
-  try { recognition.start(); state.activeSpeech = recognition; } catch { $('command-result').textContent = '当前无法开始录音。'; }
+  recognition.onerror = () => { $('command-result').textContent = '语音识别不可用或未授权。可继续输入文字指令。'; };
+  recognition.onend = () => { state.activeSpeech = null; $('voice').textContent = '语音输入'; $('voice').setAttribute('aria-pressed', 'false'); };
+  try {
+    $('command-result').textContent = '正在启动语音识别…';
+    recognition.start();
+    state.activeSpeech = recognition;
+  } catch {
+    $('command-result').textContent = '当前无法启动语音识别。可以继续输入文字指令。';
+  }
 }
 
 async function showView(view) {
@@ -289,16 +301,17 @@ async function showView(view) {
   $('eval-view').hidden = view !== 'eval';
   for (const button of root.querySelectorAll('[data-view]')) button.setAttribute('aria-pressed', String(button.dataset.view === view));
   state.chartDispose?.();
+  state.chartDispose = null;
   if (view === 'review') { renderTopology(); return; }
   try {
     if (!state.charts) {
       $('eval-charts').textContent = '正在加载离线评测表…';
-      const table = await asset('eval_charts_workbench.csv','text');
+      const table = await asset('eval_charts_workbench.csv', 'text');
       state.charts = await readCharts(new File([table], 'eval.csv'));
     }
     if (state.view !== 'eval') return;
     const chart = state.charts.find((item) => item.id === state.chartId) ?? state.charts[0];
-    $('eval-charts').innerHTML = benchmarkPanel(state.charts, chart);
+    $('eval-charts').innerHTML = benchmarkPanel(state.charts, chart, { context: '离线评测', headingTag: 'h3' });
     state.chartDispose = mountChart($('chart'), chart, state.theme === 'dark');
   } catch (error) { $('eval-charts').textContent = error.message; }
 }
@@ -314,6 +327,12 @@ async function exportBom(format) {
 }
 
 root.addEventListener('click', (event) => {
+  const dialog = event.target instanceof HTMLDialogElement ? event.target : null;
+  if (dialog && dialog.open) {
+    const rect = dialog.getBoundingClientRect();
+    const outside = event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom;
+    if (outside) { dialog.close(); return; }
+  }
   const button = event.target.closest('button');
   if (!button) return;
   const data = button.dataset;
@@ -326,7 +345,7 @@ root.addEventListener('click', (event) => {
   if (data.highlight != null) { const marker = $('highlight'); marker?.scrollIntoView(); marker?.focus(); }
   if (data.export) void exportBom(data.export).catch((error) => notice(error.message, 'error'));
   if (data.chart) { state.chartId = data.chart; void showView('eval'); }
-  if (data.zoom) { state.zoom = Math.min(2.5, Math.max(1, state.zoom + Number(data.zoom) * .25)); render(); }
+  if (data.zoom) { state.zoom = Math.min(2.5, Math.max(1, state.zoom + Number(data.zoom) * 0.25)); render(); }
   if (button.id === 'apply-fix') void recalculate(true);
 });
 
@@ -363,8 +382,8 @@ $('undo').addEventListener('click', () => {
   const current = state.work;
   const before = current.history.pop();
   if (!before) return;
-  Object.assign(current, before, {revision: current.revision + 1});
-  current.log.unshift({reason:'撤销最近更改',changes:[],timestamp:new Date()});
+  Object.assign(current, before, { revision: current.revision + 1 });
+  current.log.unshift({ reason: '撤销最近更改', changes: [], timestamp: new Date() });
   state.found = null; state.located = new Set();
   render(); notice('已恢复上一版工作副本。', 'success');
 });
@@ -374,6 +393,7 @@ $('theme').addEventListener('click', () => {
   state.theme = state.theme === 'dark' ? 'light' : 'dark';
   localStorage.setItem('workbench-theme', state.theme);
   applyTheme();
+  renderTopology();
   if (state.view === 'eval') void showView('eval');
 });
 for (const id of ['fix-dialog', 'evidence-dialog']) $(id).addEventListener('close', () => dialogTrigger?.focus());

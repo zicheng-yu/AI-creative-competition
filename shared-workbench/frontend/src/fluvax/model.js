@@ -74,6 +74,6 @@ export function reviewMarkdown(review, boundary, version) {
   }
   const rows = review.statements.filter((row) => review.dispositions[row.statement_id] === 'accept');
   if (!rows.length) lines.push('没有已采纳引文。');
-  for (const row of rows) lines.push(`- ${row.text} — ${badge(row)}`);
+  for (const row of rows) lines.push(`- ${row.text} ${badge(row)}`);
   return `${lines.join('\n')}\n`;
 }

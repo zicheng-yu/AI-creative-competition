@@ -1,27 +1,829 @@
-.flu-app { max-width: 1180px; margin: 0 auto; padding: 24px 20px 48px; }
-.flu-top, .flu-filters, .flu-actions, .flu-questions, .flu-views { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.flu-top { justify-content: space-between; }
-.flu-kicker { margin: 0; color: var(--muted); letter-spacing: .08em; }
-.flu-top h1 { margin: 0; font-size: 28px; }
-.flu-banner { margin: 16px 0; padding: 12px 14px; background: var(--warn-bg); color: var(--warn); border-radius: 8px; }
-.flu-banner p { margin: 0 0 6px; }
-.flu-views { margin-bottom: 16px; }
-.flu-views button, .flu-questions button, .flu-actions button, .flu-badge {
-  border: 1px solid var(--rule); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 6px 12px;
+/* Track 3: 流盾智研 / Porcelain & Obsidian Editorial Indigo Evidence Journal */
+.flu-main {
+  padding-top: 22px;
+  padding-bottom: 48px;
+  display: grid;
+  gap: 18px;
 }
-.flu-views button[aria-pressed="true"], .flu-questions button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); }
-.flu-note { color: var(--muted); }
-.flu-table { width: 100%; border-collapse: collapse; background: var(--panel); }
-.flu-table th, .flu-table td { border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; padding: 8px; }
-.flu-badge { font-family: ui-monospace, monospace; font-size: 12px; }
-.flu-chart { height: 320px; margin: 12px 0; background: var(--panel); border-radius: 8px; }
-.flu-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
-.flu-card { background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 12px; }
-.flu-card.is-open { background: var(--warn-bg); border-color: var(--warn); }
-.flu-watermark { font-weight: 700; }
-.flu-statements { display: grid; gap: 12px; padding: 0; list-style: none; }
-.flu-statements li { background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 12px; }
-.flu-tier { margin-left: 8px; color: var(--muted); }
-.quiet { color: var(--accent); }
-#flu-drawer { max-width: 640px; border: 0; border-radius: 12px; padding: 18px; }
-#flu-drawer::backdrop { background: rgba(18, 32, 44, .45); }
+
+.flu-page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+
+.flu-page-head h1 {
+  margin: 0;
+  font-size: var(--text-h1);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: var(--ink-primary);
+}
+
+/* Calm Editorial Governance Strip */
+.flu-banner {
+  position: relative;
+  overflow: hidden;
+  padding: 14px 18px 14px 21px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  gap: 6px;
+}
+
+.flu-banner::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 3px;
+  background: var(--accent);
+}
+
+.flu-boundary-text {
+  margin: 0;
+  max-width: 65ch;
+  color: var(--ink-primary);
+  font-size: var(--text-body);
+  line-height: 1.6;
+}
+
+.flu-banner-meta {
+  margin: 0;
+  color: var(--ink-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.flu-banner-meta strong {
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
+/* Section Layout */
+.flu-section {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.flu-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+
+.flu-section-head > div {
+  min-width: 0;
+}
+
+.flu-section h2 {
+  margin: 0;
+  font-size: var(--text-heading);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  color: var(--ink-primary);
+}
+
+.flu-note {
+  margin: 4px 0 0;
+  max-width: 65ch;
+  color: var(--ink-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.55;
+}
+
+.flu-count {
+  color: var(--ink-secondary);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+
+/* Release Lineage Strip */
+.flu-releases {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  padding: 12px 16px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+}
+
+.flu-releases li {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  font-size: var(--text-sm);
+  color: var(--ink-secondary);
+}
+
+.flu-releases strong {
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
+/* Snapshot Filters & Responsive Table */
+.flu-table-panel {
+  min-width: 0;
+}
+
+.flu-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px 16px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.flu-filter-item {
+  display: grid;
+  gap: 4px;
+  color: var(--ink-secondary);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.flu-filter-search {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.flu-filter-search input {
+  width: 100%;
+}
+
+.flu-table-wrap {
+  margin-top: 0;
+}
+
+.flu-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.flu-table thead th {
+  background: var(--bg-subtle);
+  padding: 10px 16px;
+}
+
+.flu-table tbody td {
+  padding: 12px 16px;
+  vertical-align: top;
+}
+
+.flu-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Allow long biological evidence titles to wrap gracefully without horizontal bloat */
+.flu-table-wrap td.col-record {
+  white-space: normal;
+  min-width: 260px;
+  max-width: 640px;
+}
+
+.flu-record-title {
+  margin-top: 4px;
+  color: var(--ink-primary);
+  font-size: var(--text-body);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.col-tier,
+.col-date,
+.col-status {
+  white-space: nowrap;
+  color: var(--ink-secondary);
+}
+
+.flu-empty-cell {
+  text-align: center;
+  color: var(--ink-secondary);
+  padding: 20px 16px;
+}
+
+.flu-table-footnote {
+  margin: 0;
+  padding: 12px 18px;
+  border-top: 1px solid var(--border-hairline);
+  color: var(--ink-secondary);
+  font-size: var(--text-sm);
+}
+
+/* Editorial Inline Citation Button (Zero Monospace, Zero Pill Cage) */
+.flu-badge,
+.flu-cite {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--accent);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+  text-align: left;
+  overflow-wrap: anywhere;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.flu-badge:hover,
+.flu-cite:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Status Typography */
+.flu-status {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.flu-status--accepted {
+  color: var(--status-pass);
+}
+
+.flu-status--flagged,
+.flu-status--warn {
+  color: var(--status-warn);
+}
+
+.flu-status--conflict {
+  color: var(--status-danger);
+}
+
+/* Charts */
+.flu-chart-panel {
+  min-width: 0;
+}
+
+.flu-chart {
+  height: 340px;
+  width: 100%;
+  padding: 6px 12px 12px;
+}
+
+/* QA View & 4-Agent Provenance Trace */
+.flu-qa-lead {
+  padding: 18px 20px;
+  display: grid;
+  gap: 8px;
+}
+
+.flu-question-text {
+  margin: 0;
+  max-width: 65ch;
+  font-size: var(--text-heading);
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink-primary);
+}
+
+.flu-qa-metrics {
+  margin: 0;
+  color: var(--ink-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.flu-qa-metrics strong {
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
+.flu-agent-trace {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--border-hairline);
+}
+
+.flu-trace-step {
+  padding: 14px 16px;
+  border-right: 1px solid var(--border-hairline);
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+
+.flu-trace-step:last-child {
+  border-right: 0;
+}
+
+.flu-trace-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 8px;
+}
+
+.flu-trace-top strong {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.flu-trace-status {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--status-pass);
+}
+
+.flu-trace-step--skipped .flu-trace-status {
+  color: var(--ink-secondary);
+  font-weight: 500;
+}
+
+.flu-trace-step p {
+  margin: 0;
+  color: var(--ink-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+/* Numbered Statement Cards */
+.flu-statements {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+
+.flu-statement {
+  position: relative;
+  padding: 16px 20px;
+  display: grid;
+  gap: 10px;
+}
+
+.flu-statement-head {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+}
+
+.flu-statement-index {
+  color: var(--ink-secondary);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.flu-statement-text {
+  margin: 0;
+  max-width: 65ch;
+  color: var(--ink-primary);
+  font-size: var(--text-body);
+  line-height: 1.6;
+}
+
+.flu-statement-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 14px;
+  padding-left: 34px;
+}
+
+.flu-tier {
+  color: var(--ink-secondary);
+  font-size: var(--text-sm);
+}
+
+/* Task-2 5-Dimension Dossier Comparison (Desktop 2-Col Split) */
+.flu-compare-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.flu-radar-panel {
+  position: sticky;
+  top: 72px;
+}
+
+.flu-cards {
+  display: grid;
+  gap: 12px;
+}
+
+.flu-card {
+  position: relative;
+  overflow: hidden;
+  padding: 16px 18px 16px 21px;
+  display: grid;
+  gap: 10px;
+}
+
+.flu-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 3px;
+  background: var(--border-strong);
+}
+
+.flu-card--conflict::before {
+  background: var(--status-danger);
+}
+
+.flu-card--gap::before {
+  background: var(--status-warn);
+}
+
+.flu-card--clean::before {
+  background: var(--status-pass);
+}
+
+.flu-card--conflict .flu-status--flagged {
+  color: var(--status-danger);
+}
+
+.flu-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 12px;
+}
+
+.flu-card h3 {
+  margin: 0;
+  font-size: var(--text-body);
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.flu-card-meta {
+  margin: 0;
+  color: var(--ink-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.flu-card-annotation {
+  margin: 0;
+  color: var(--ink-primary);
+  font-size: var(--text-body);
+  line-height: 1.55;
+}
+
+.flu-card-facts {
+  margin: 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-hairline);
+  display: grid;
+  gap: 6px;
+}
+
+.flu-card-facts > div {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 10px;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.flu-card-facts dt {
+  color: var(--ink-secondary);
+  font-weight: 600;
+}
+
+.flu-card-facts dd {
+  margin: 0;
+  color: var(--ink-primary);
+  overflow-wrap: anywhere;
+}
+
+.flu-anchors {
+  padding-top: 8px;
+  border-top: 1px solid var(--border-hairline);
+  display: grid;
+  gap: 6px;
+}
+
+.flu-anchors-label {
+  color: var(--ink-secondary);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.flu-anchor-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+/* HITL Review & Signoff */
+.flu-signoff-meta {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+.flu-watermark {
+  color: var(--status-warn);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.flu-watermark.is-signed {
+  color: var(--status-pass);
+}
+
+.flu-progress {
+  color: var(--ink-secondary);
+  font-size: var(--text-sm);
+}
+
+.flu-review-item {
+  overflow: hidden;
+  padding-left: 23px;
+}
+
+.flu-review-item::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 3px;
+  background: var(--border-hairline);
+}
+
+.flu-review-item.is-accept::before {
+  background: var(--status-pass);
+}
+
+.flu-review-item.is-flag_doubt::before {
+  background: var(--status-warn);
+}
+
+.flu-review-item.is-reject::before {
+  background: var(--status-danger);
+}
+
+.flu-review-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+
+.flu-disposition-state {
+  color: var(--ink-secondary);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.flu-signoff-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+}
+
+.flu-sign-note {
+  margin: 0;
+  color: var(--status-danger);
+  font-size: var(--text-sm);
+}
+
+.flu-sign-note:empty {
+  display: none;
+}
+
+/* 6-Cell Offline KPI Ledger */
+.flu-metrics-block {
+  display: grid;
+  gap: 10px;
+}
+
+.flu-metrics-block h3 {
+  margin: 0;
+  font-size: var(--text-heading);
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.flu-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.flu-kpi-cell {
+  padding: 16px 18px;
+  border-right: 1px solid var(--border-hairline);
+  border-bottom: 1px solid var(--border-hairline);
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+
+.flu-kpi-cell:nth-child(3n) {
+  border-right: 0;
+}
+
+.flu-kpi-cell:nth-last-child(-n + 3) {
+  border-bottom: 0;
+}
+
+.flu-kpi-label {
+  color: var(--ink-secondary);
+  font-size: var(--text-sm);
+}
+
+.flu-kpi-value {
+  color: var(--ink-primary);
+  font-size: var(--text-heading);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.flu-kpi-sub {
+  color: var(--ink-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.45;
+}
+
+/* Flush Architectural Evidence Drawer */
+#flu-drawer {
+  width: min(580px, 100%);
+  border-radius: 0;
+}
+
+.flu-drawer-badge {
+  margin: 4px 0 0;
+  color: var(--ink-secondary);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+.flu-drawer-meta {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.flu-drawer-body {
+  padding: 20px 24px 28px;
+  display: grid;
+  gap: 18px;
+}
+
+.flu-drawer-section {
+  display: grid;
+  gap: 8px;
+}
+
+.flu-drawer-section h3 {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.flu-drawer-section p {
+  margin: 0;
+  color: var(--ink-primary);
+  font-size: var(--text-body);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.flu-snippet {
+  padding: 14px 16px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  white-space: pre-wrap;
+}
+
+.flu-drawer-link {
+  padding-top: 4px;
+}
+
+@media (max-width: 1020px) {
+  .flu-compare-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .flu-radar-panel {
+    position: static;
+  }
+
+  .flu-agent-trace {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .flu-trace-step:nth-child(2n) {
+    border-right: 0;
+  }
+
+  .flu-trace-step:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--border-hairline);
+  }
+}
+
+@media (max-width: 720px) {
+  .flu-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .flu-kpi-cell {
+    border-right: 1px solid var(--border-hairline);
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .flu-kpi-cell:nth-child(2n) {
+    border-right: 0;
+  }
+
+  .flu-kpi-cell:nth-last-child(-n + 2) {
+    border-bottom: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .flu-main {
+    padding-top: 16px;
+  }
+
+  .flu-table-wrap td.col-record {
+    min-width: 200px;
+  }
+
+  .flu-agent-trace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .flu-trace-step {
+    border-right: 0;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .flu-trace-step:last-child {
+    border-bottom: 0;
+  }
+
+  .flu-statement-meta {
+    padding-left: 0;
+  }
+
+  .flu-filters,
+  .flu-statement,
+  .flu-qa-lead {
+    padding-inline: 14px;
+  }
+
+  .flu-drawer-meta {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .flu-kpi-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .flu-kpi-cell {
+    border-right: 0;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .flu-kpi-cell:last-child {
+    border-bottom: 0;
+  }
+}

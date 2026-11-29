@@ -34,14 +34,14 @@ export const ACCOUNTING_NOTE = '电费来自调度后端 weather() 的演示分�
 
 const formats = new Map();
 export function decimal(value, digits = 1) {
-  if (value == null || !Number.isFinite(value)) return '—';
+  if (value == null || !Number.isFinite(value)) return '--';
   if (!formats.has(digits)) formats.set(digits, new Intl.NumberFormat('zh-CN', { maximumFractionDigits: digits, minimumFractionDigits: digits }));
   return formats.get(digits).format(value);
 }
 
 export function metricValue(metrics, metric) {
   const value = metrics?.[metric.key];
-  return value == null ? '—' : decimal(value * metric.scale, metric.digits);
+  return value == null ? '--' : decimal(value * metric.scale, metric.digits);
 }
 
 export function hourLabel(hour) {
