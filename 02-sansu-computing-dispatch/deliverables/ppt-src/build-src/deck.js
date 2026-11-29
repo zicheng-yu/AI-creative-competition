@@ -9,7 +9,7 @@ pptx.title = 'SuCompute 答辩';
 
 const BG = 'FAF8F5', INK = '111111', RED = 'B3121B', GREY = '6B6B6B', LG = 'D6D2CB', PANEL = 'EFEBE5', DARK = '1C1C1C', MID = '9A9A9A';
 const CN = 'Microsoft YaHei', NUM = 'Arial', SERIF = 'Georgia', MONO = 'Courier New';
-const TOTAL = 17;
+const TOTAL = 18;
 const X0 = 0.5, XW = 12.333;
 
 function t(s, text, o) { s.addText(text, Object.assign({ fontFace: CN, fontSize: 12, color: INK, margin: 0, valign: 'top' }, o)); }
@@ -135,7 +135,7 @@ function table(s, rows, o) {
   rect(s, 8.55, 0, 4.783, 7.5, DARK);
   t(s, 'CONTENTS', { x: 9.05, y: 0.62, w: 3.8, h: 0.3, fontSize: 11, bold: true, color: 'C9C9C9', charSpacing: 4, fontFace: NUM });
   t(s, '目录', { x: 9.05, y: 0.95, w: 3.8, h: 0.55, fontSize: 26, bold: true, color: 'FFFFFF' });
-  const ag = [['01', '主结果', '一个合成周、三条主结果', 'P2'], ['02', '背景与痛点', '省平台 1+13 与四件难事', 'P3'], ['03', '技术路线', '预报 · 整数规划 · 可行域打分 · 凭证', 'P4–9'], ['04', '仿真评测', '四场景 × 六策略 × 六维指标', 'P10–13'], ['05', '落地部署', '旁路边车与分工', 'P14–15'], ['06', '效益与路线', '电费推算与影子运行', 'P16–17']];
+  const ag = [['01', '主结果', '一个合成周、三条主结果', 'P2'], ['02', '背景与痛点', '省平台 1+13 与四件难事', 'P3'], ['03', '技术路线', '预报 · 整数规划 · 可行域打分 · 凭证', 'P4–10'], ['04', '仿真评测', '四场景 × 六策略 × 六维指标', 'P11–14'], ['05', '落地部署', '旁路边车与分工', 'P15–16'], ['06', '效益与路线', '电费推算与影子运行', 'P17–18']];
   ag.forEach((a, i) => {
     const yy = 1.85 + i * 0.78;
     t(s, a[0], { x: 9.05, y: yy, w: 0.8, h: 0.5, fontSize: 26, bold: true, color: 'E0313B', fontFace: NUM });
@@ -317,10 +317,43 @@ function GREY_or() { return '4A4A4A'; }
   t(s, '小时级只比随机放置与最短队列，不看电价和绿电', { x: CX, y: Y + 4.92, w: CW, h: 0.26, fontSize: 9.5, color: GREY });
 })();
 
-// 6 forecast
+
+// 6 interface
 (function () {
   const s = pptx.addSlide();
-  base(s, 6, '03 技术路线 · 预报', '先看见未来 24 小时：验证集到达误差 2.09 作业/小时，绿电比例误差 0.020', null,
+  base(s, 6, '03 技术路线 · 界面', '算网调度沙盘：长三角 16 个仿真节点与南京节点面板同屏回放', null,
+    '截图来自 SuCompute 演示前端浅色界面。图中若出现读数，为回放时刻值，不替代正式六维结果。');
+  const Y = 1.56;
+  const IW = 8.82, IH = 4.90;
+  const imgPath = __dirname + '/../assets/sucompute-sandbox-light-crop.png';
+  s.addShape('rect', { x: X0, y: Y, w: IW, h: IH, fill: { color: 'D6D2CB' }, line: { type: 'none' } });
+  s.addImage({ path: imgPath, x: X0 + 0.012, y: Y + 0.012, w: IW - 0.024, h: IH - 0.024 });
+  t(s, 'SuCompute 算网调度沙盘  ·  常规工作日  ·  周一 14:00  ·  南京节点', { x: X0, y: Y + IH + 0.08, w: IW, h: 0.26, fontSize: 11, color: GREY });
+
+  const RX = 9.50, RW = 3.333;
+  t(s, '演示界面', { x: RX, y: Y, w: RW, h: 0.28, fontSize: 12.5, bold: true });
+  hl(s, RX, Y + 0.36, RW, INK, 0.75);
+  t(s, '浅色调度工作台。地图为长三角 16 个仿真节点，右侧为选定地市节点面板。', { x: RX, y: Y + 0.48, w: RW, h: 0.9, fontSize: 13 });
+
+  const items = [
+    ['16', '个仿真节点', '长三角算网，含省级调度核心与地市节点'],
+    ['4', '个场景', '常规工作日 · 绿电大发 · 尖峰保电 · 故障压测'],
+    ['168', '小时回放', '固定仿真回放；可导出对比 CSV 与评测摘要'],
+  ];
+  items.forEach((it, i) => {
+    const y = Y + 1.52 + i * 1.10;
+    hl(s, RX, y, RW, LG, 0.5);
+    t(s, it[0], { x: RX, y: y + 0.08, w: 1.15, h: 0.44, fontSize: 26, bold: true, fontFace: NUM, color: i === 0 ? RED : INK, valign: 'middle' });
+    t(s, it[1], { x: RX + 1.15, y: y + 0.14, w: RW - 1.15, h: 0.32, fontSize: 13, bold: true, valign: 'middle' });
+    t(s, it[2], { x: RX, y: y + 0.54, w: RW, h: 0.48, fontSize: 11, color: GREY });
+  });
+  s.addNotes('截图文件：/workspace/ppt-screenshots/sucompute-light-desktop-1440.png。已裁去底部不完整的六维指标条，保留地图工作台与南京节点面板。正式六维结果见第 2、12、13 页。未使用深色截图与总览入口，以避免拥挤。');
+})();
+
+// 7 forecast
+(function () {
+  const s = pptx.addSlide();
+  base(s, 7, '03 技术路线 · 预报', '先看见未来 24 小时：验证集到达误差 2.09 作业/小时，绿电比例误差 0.020', null,
     '来源：计划书 §3.1；佐证材料 §5、表 7。训练种子 41–43，验证种子 72，评测周种子 313 不在误差表中。');
   const Y = 1.8;
   // timeline
@@ -359,10 +392,10 @@ function GREY_or() { return '4A4A4A'; }
   stat(s, { x: RX, y: Y + 2.62, w: RW, h: 2.42, theme: 'red', label: '验证集 · 绿电比例 MAE', num: '0.020', unit: '', size: 60, numY: 0.5, numH: 1.0, note: '精细值 0.0204；非零样本 50,688' });
 })();
 
-// 7 MILP
+// 8 MILP
 (function () {
   const s = pptx.addSlide();
-  base(s, 7, '03 技术路线 · 滚动配额', '整数规划每小时滚动 24 期：国产有效份额下限 30%，实测 52.19%', null,
+  base(s, 8, '03 技术路线 · 滚动配额', '整数规划每小时滚动 24 期：国产有效份额下限 30%，实测 52.19%', null,
     '来源：计划书 §3.2、§9；佐证材料 表 1（国产份额为四场景等权实际份额）。');
   const Y = 1.8, LX = X0, LW = 6.3;
   t(s, '同一目标函数里的五项', { x: LX, y: Y, w: LW, h: 0.3, fontSize: 12.5, bold: true });
@@ -400,10 +433,10 @@ function GREY_or() { return '4A4A4A'; }
     rows: [['轮询就近', 56.30], ['最短队列', 54.79], ['成本优先', 56.93], ['SuCompute', 52.19, 1], ['仅整数规划', 52.20], ['仅约束策略', 51.83]].map(r => ({ label: r[0], v: r[1], txt: r[1].toFixed(2) + '%', hi: !!r[2], color: r[2] ? RED : '8C8C8C' })) });
 })();
 
-// 8 policy scorer
+// 9 policy scorer
 (function () {
   const s = pptx.addSlide();
-  base(s, 8, '03 技术路线 · 可行域打分', '当前槽位只在可行节点上打分：1,466 参数打分器取最高分', null,
+  base(s, 9, '03 技术路线 · 可行域打分', '当前槽位只在可行节点上打分：1,466 参数打分器取最高分', null,
     '来源：计划书 §3.3、§9；佐证材料 §5（两层双曲正切打分器，输入 15 维，部署前加偏置和可行性掩码）。');
   const Y = 1.8;
   // stat row
@@ -431,13 +464,13 @@ function GREY_or() { return '4A4A4A'; }
     box(s, x, gy + 0.38, fw2, 0.6, i < 4 ? RED : LG);
     t(s, f, { x, y: gy + 0.38, w: fw2, h: 0.6, fontSize: 10.5, bold: true, align: 'center', valign: 'middle', color: i < 4 ? RED : INK });
   });
-  t(s, '红框：电价、绿电与 PUE 直接进入每一次节点选择；只保留打分、不做移峰时，推迟计数为 0（见第 10 页消融）', { x: X0, y: gy + 1.06, w: XW, h: 0.26, fontSize: 10.5, color: GREY });
+  t(s, '红框：电价、绿电与 PUE 直接进入每一次节点选择；只保留打分、不做移峰时，推迟计数为 0（见第 11 页消融）', { x: X0, y: gy + 1.06, w: XW, h: 0.26, fontSize: 10.5, color: GREY });
 })();
 
-// 9 commands + voucher
+// 10 commands + voucher
 (function () {
   const s = pptx.addSlide();
-  base(s, 9, '03 技术路线 · 指令与凭证', '四句中文指令在同一输入上重算，每笔任务把电量、碳和校验和写进一张凭证', null,
+  base(s, 10, '03 技术路线 · 指令与凭证', '四句中文指令在同一输入上重算，每笔任务把电量、碳和校验和写进一张凭证', null,
     '来源：计划书 §3.4、§3.5、§4；佐证材料 §6。凭证电费为演示电价下的值；电量随 10,000 kW/EF 设定线性放大，用于策略对照。');
   const Y = 1.8, LX = X0, LW = 6.75;
   const rows = [['中文指令', '引擎怎么做'],
@@ -478,10 +511,10 @@ function GREY_or() { return '4A4A4A'; }
   t(s, 'e699c16ae9430f01cab21b2efbe628acc9a1f5f9…', { x: VX + 0.3, y: Y + 4.5, w: VW - 0.6, h: 0.3, fontSize: 10.5, fontFace: MONO, color: 'FFFFFF' });
 })();
 
-// 10 four scenarios
+// 11 four scenarios
 (function () {
   const s = pptx.addSlide();
-  base(s, 10, '04 仿真评测 · 四场景', '四场景各跑 168 小时：高峰服务等级保持在 99.76%–99.83%', null,
+  base(s, 11, '04 仿真评测 · 四场景', '四场景各跑 168 小时：高峰服务等级保持在 99.76%–99.83%', null,
     '来源：计划书 §4；佐证材料 §3、表 4。推迟 ≥ 2h：预训练和微调首次开工推迟不少于 24 个五分钟槽的作业数。全装机口径含未通电容量，与有效在线利用率不同。');
   const Y = 1.75, CX = X0, CW = 6.2;
   t(s, '推迟 ≥ 2h 的批任务：每场景 3,299–3,508 个', { x: CX, y: Y, w: 4.5, h: 0.3, fontSize: 12.5, bold: true });
@@ -511,10 +544,10 @@ function GREY_or() { return '4A4A4A'; }
   t(s, [{ text: '分工清楚：', options: { bold: true, color: RED } }, { text: '整数规划把训练、微调挪到合适的小时；策略网络负责时隙内选点。只保留策略网络时推迟与重排为 0，高峰仍有 99.73%–99.78%。' }], { x: TX + 0.15, y: Y + 4.1, w: TW - 0.3, h: 0.78, fontSize: 10.5, valign: 'middle' });
 })();
 
-// 11 six strategies table
+// 12 six strategies table
 (function () {
   const s = pptx.addSlide();
-  base(s, 11, '04 仿真评测 · 六策略', '六策略 × 六维：SuCompute 在利用率、服务等级、能耗上同时领先', null,
+  base(s, 12, '04 仿真评测 · 六策略', '六策略 × 六维：SuCompute 在利用率、服务等级、能耗上同时领先', null,
     '来源：佐证材料 表 1（四场景等权均值）；计划书 表 1。碳强度单位 kgCO₂/EF·h；高峰为每日 09–11 与 17–19 时到达的任务；国产份额下限 30%。');
   const Y = 1.75;
   const rows = [['策略', '利用率', '服务等级', 'kWh/EF·h', 'PUE', '绿电', '碳强度', '高峰', '国产份额'],
@@ -541,10 +574,10 @@ function GREY_or() { return '4A4A4A'; }
   });
 })();
 
-// 12 relative + floors
+// 13 relative + floors
 (function () {
   const s = pptx.addSlide();
-  base(s, 12, '04 仿真评测 · 相对提升', '相对轮询就近，脚本设定的 8 项下限在本合成周全部达到', null,
+  base(s, 13, '04 仿真评测 · 相对提升', '相对轮询就近，脚本设定的 8 项下限在本合成周全部达到', null,
     '来源：计划书 §6；佐证材料 表 2、表 3。利用率、能耗、绿电、碳强度为相对变化；服务等级为百分点；PUE 为绝对差。');
   const Y = 1.75;
   const cards = [['+27.57', '%', '利用率', 'dark'], ['+4.12', 'pp', '服务等级', 'red'], ['−21.23', '%', '单位能耗', 'dark'], ['+42.31', '%', '绿电占比', 'light'], ['−32.51', '%', '碳强度', 'light'], ['−0.080', '', '加权 PUE', 'light']];
@@ -585,10 +618,10 @@ function GREY_or() { return '4A4A4A'; }
   t(s, '黑色竖线＝下限（区间取上沿）；红条＝本次值。故障编排一行越短越好。', { x: RX, y: Y + 0.48 + 8 * rh, w: RW, h: 0.24, fontSize: 9.5, color: GREY });
 })();
 
-// 13 wall clock + weights
+// 14 wall clock + weights
 (function () {
   const s = pptx.addSlide();
-  base(s, 13, '04 仿真评测 · 墙钟与权重', '滚动规划最长 0.0957 秒，故障编排最长 0.0629 秒，五份权重校验通过', null,
+  base(s, 14, '04 仿真评测 · 墙钟与权重', '滚动规划最长 0.0957 秒，故障编排最长 0.0629 秒，五份权重校验通过', null,
     '来源：计划书 §10；佐证材料 摘要、§3、§5、表 6、§7。环境：Python 3.12.3，torch 2.7.0+cpu，scipy 1.15.2，4 vCPU。墙钟随机器变化。');
   const Y = 1.75;
   stat(s, { x: X0, y: Y, w: 3.2, h: 2.2, theme: 'dark', label: '滚动规划最长', num: '0.0957', unit: '秒', size: 46, unitSize: 16, numY: 0.5, numH: 0.9, note: '全体策略最大值（故障场景 · 仅整数规划）', noteSize: 10 });
@@ -614,10 +647,10 @@ function GREY_or() { return '4A4A4A'; }
   });
 })();
 
-// 14 sidecar deployment
+// 15 sidecar deployment
 (function () {
   const s = pptx.addSlide();
-  base(s, 14, '05 落地部署', '边车站在省平台旁边：读指标、写建议，下发与计量仍走现有队列', null,
+  base(s, 15, '05 落地部署', '边车站在省平台旁边：读指标、写建议，下发与计量仍走现有队列', null,
     '来源：计划书 §3.5、§8、§10；佐证材料 §6。省平台字段名在联调时替换，建议单内容保持不变。');
   const Y = 1.75, H = 3.3;
   rect(s, X0, Y, 3.3, H, DARK);
@@ -663,10 +696,10 @@ function GREY_or() { return '4A4A4A'; }
   });
 })();
 
-// 15 positioning
+// 16 positioning
 (function () {
   const s = pptx.addSlide();
-  base(s, 15, '05 落地部署 · 分工', '把时延圈、电价、碳、绿电和故障放进同一条可复跑的边车', null,
+  base(s, 16, '05 落地部署 · 分工', '把时延圈、电价、碳、绿电和故障放进同一条可复跑的边车', null,
     '来源：计划书 §4 末段、§5。仅列各方案公开的面向与分工，不作优劣评价。');
   const Y = 1.75;
   table(s, [['方案', '主要面向', '与 SuCompute 的关系'],
@@ -704,10 +737,10 @@ function GREY_or() { return '4A4A4A'; }
   });
 })();
 
-// 16 benefit
+// 17 benefit
 (function () {
   const s = pptx.addSlide();
-  base(s, 16, '06 效益与路线', '单位能耗降 21.23%，按三档年用电推算年电费少 665–10,637 万元', null,
+  base(s, 17, '06 效益与路线', '单位能耗降 21.23%，按三档年用电推算年电费少 665–10,637 万元', null,
     '预估：降幅来自本合成周（13,945.7 vs 17,705.0 kWh/EF·h）；电费只按能耗一项、平段 0.6263 元/kWh 估算，到户电价待核实。来源：计划书 §7；佐证材料 §6 表 8。');
   const Y = 1.75;
   // left measured
@@ -740,10 +773,10 @@ function GREY_or() { return '4A4A4A'; }
   t(s, '测算只取平段。训练、微调本身就被规划到绿电或低价时段，谷段 0.3485 元/kWh。', { x: RX + 0.15, y: Y + 3.92, w: RW - 0.3, h: 1.0, fontSize: 10, valign: 'middle' });
 })();
 
-// 17 next steps
+// 18 next steps
 (function () {
   const s = pptx.addSlide();
-  base(s, 17, '06 效益与路线', '下一步：一周影子运行，建议与现行策略并列，不改生产队列', null,
+  base(s, 18, '06 效益与路线', '下一步：一周影子运行，建议与现行策略并列，不改生产队列', null,
     '来源：计划书 §7、§10；赛题初赛日程。影子周沿用种子 313 与四个场景；小时级仿真继续单独列表。');
   const Y = 1.75;
   t(s, '影子周安排', { x: X0, y: Y, w: 4, h: 0.3, fontSize: 12.5, bold: true });

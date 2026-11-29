@@ -5,7 +5,7 @@ pres.author = '盼盼法式小面包';
 pres.title = 'ElectronicBOM 答辩';
 const C = { bg:'FAF8F5', ink:'111111', red:'B3121B', grey:'666666', mid:'9A9A9A', rule:'D6D0C8', pale:'EFEAE4', pale2:'E4DED6', white:'FFFFFF', soft:'F3C9CB' };
 const F = 'Noto Sans CJK SC', N = 'Archivo Black', S = 'Lora';
-const TOTAL = 16;
+const TOTAL = 17;
 const pad = n => String(n).padStart(2, '0');
 function T(s, text, o) { s.addText(text, Object.assign({ fontFace: F, color: C.ink, margin: 0, valign: 'top', fontSize: 12 }, o)); }
 function R(s, x, y, w, h, fill, line, dash) { s.addShape(pres.shapes.RECTANGLE, { x, y, w, h, fill: fill ? { color: fill } : { type: 'none' }, line: line ? { color: line, width: 0.75, dashType: dash || 'solid' } : { type: 'none' } }); }

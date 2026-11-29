@@ -3,7 +3,7 @@ const { grid } = require('./s2');
 
 // ===== 13 baseline & ablation
 {
-  const s = pres.addSlide(); chrome(s, 13, '05 冻结评测 · 基线与消融', '来源：佐证材料 表 5、表 6、§2 分层综合；项目计划书 §4');
+  const s = pres.addSlide(); chrome(s, 14, '05 冻结评测 · 基线与消融', '来源：佐证材料 表 5、表 6、§2 分层综合；项目计划书 §4');
   title(s, ['同一口径对照：完整系统综合 ', ['97.88%'], '，OCR 正则符号与连边为 0'], '主集 11 张，连边为无向边 F1；每一行只改一处，其余流水线不变');
   // table with inline bars
   const rows = [['完整系统', 97.88, 95.83, 96.92], ['朴素连线', 89.95, 64.13, 96.92], ['纯光栅', 75.23, 48.02, 90.31], ['OCR 正则', 0, 0, 60.35], ['关闭合规', 97.88, 95.83, 96.92]];
@@ -48,7 +48,7 @@ const { grid } = require('./s2');
 
 // ===== 14 full set & degraded
 {
-  const s = pres.addSlide(); chrome(s, 14, '05 冻结评测 · 全集与退化', '来源：项目计划书 §6；佐证材料 表 2、§3；退化图综合按单图口径，模糊图为增强且追线阈值 180');
+  const s = pres.addSlide(); chrome(s, 15, '05 冻结评测 · 全集与退化', '来源：项目计划书 §6；佐证材料 表 2、§3；退化图综合按单图口径，模糊图为增强且追线阈值 180');
   title(s, ['全集 14 张综合 ', ['93.49%'], '：退化图单独公布，误差能逐类回到原图'], '全集 = 主集 11 张 + 模糊、倾斜、简写 3 张退化图');
   const cw = 2.0;
   stat(s, { x: 0.5, y: 1.95, w: cw, h: 1.5, num: '93.49', unit: '%', label: '全集综合', theme: 'dark', ns: 26, ls: 11.5 });
@@ -90,7 +90,7 @@ const { grid } = require('./s2');
 
 // ===== 15 positioning + deployment
 {
-  const s = pres.addSlide(); chrome(s, 15, '06 部署与试点 · 定位与部署', '来源：项目计划书 §7、§8。效益为试点假设下的预估：人工 120 元/小时，年运维 1.2 万元');
+  const s = pres.addSlide(); chrome(s, 16, '06 部署与试点 · 定位与部署', '来源：项目计划书 §7、§8。效益为试点假设下的预估：人工 120 元/小时，年运维 1.2 万元');
   title(s, ['读已发出的图纸、不替代 ECAD；', ['内网单机'], '即可部署'], '和设计工具分工：它们管建模与归档，ElectronicBOM 管“已发出的图能否直接算清”');
   const cols = [{ w: 1.75, bold: true }, { w: 2.4, color: C.grey }, { w: 2.35 }];
   const rows = [['产品', '公开能力', 'ElectronicBOM 切入点'],
@@ -129,7 +129,7 @@ const { grid } = require('./s2');
 
 // ===== 16 pilot + timeline
 {
-  const s = pres.addSlide(); chrome(s, 16, '06 部署与试点 · 路线', '来源：项目计划书 §7、§10 实施计划');
+  const s = pres.addSlide(); chrome(s, 17, '06 部署与试点 · 路线', '来源：项目计划书 §7、§10 实施计划');
   title(s, ['三步试点，验收就看冻结集上', ['已有读数'], '的四项指标'], '新柜型先进评测集，矢量通道达到主集量级后再放进报价');
   const steps = [['01', '稳住主集这一档', 'GGD 与 KYN28 脱敏图，用人工清单核对严格明细和红灯；记录上传、修改、导出时间'], ['02', '三通道分列', '单机按图源打开矢量、PDF、光栅；矢量作报价主路径，PDF 与光栅作扫描件对照'], ['03', '对接目录号', '审批后把目录号和物料编码映射进现有采购表，保留按版本回退；身份与留存由工厂信息部门定']];
   L(s, 0.5, 2.05, 12.333, 0, C.ink, 1.5);
@@ -162,5 +162,5 @@ const { grid } = require('./s2');
   T(s, [{ text: 'Electronic', options: { color: C.white } }, { text: 'BOM', options: { color: 'F3A6A9' } }], { x: rx + 0.25, y: 6.37, w: 3.3, h: 0.38, fontFace: N, fontSize: 16, valign: 'middle' });
 }
 
-const out = '/workspace/slides/electronicbom-FFhyCQ/人工智能+工业制造赛道-ElectronicBOM-盼盼法式小面包.pptx';
+const out = '/workspace/slides/electronicbom-foVHd2/人工智能+工业制造赛道-ElectronicBOM-盼盼法式小面包.pptx';
 pres.writeFile({ fileName: out }).then(() => console.log('wrote', out));

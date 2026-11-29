@@ -434,7 +434,37 @@ function s15(s) {
   note(s, '来源：03 计划书 §10。换一批内部资料时沿用同一条链：入库即写版本与时间，检索仍是词频、向量与图，采纳仍要求逐字对上原文。');
 }
 
-const BUILDERS = [s01, s02, s03, s04, s05, s06, s07, s08, s09, s10, s11, s12, s13, s14, s15];
+
+function s06a(s) {
+  frame(s, { kicker: '03 证据库与检索' });
+  headline(s, '证据工作台列出锁定快照中的 24 条已审核记录', 26, 0.98, 0.58);
+  const imgW = 7.46, imgH = imgW * 900 / 1440;
+  const imgX = L, imgY = 1.62;
+  s.addShape('rect', {
+    x: imgX - 0.03, y: imgY - 0.03, w: imgW + 0.06, h: imgH + 0.06,
+    fill: { color: 'FFFFFF' }, line: { color: RULEC, width: 0.75 }
+  });
+  s.addImage({
+    path: path.join(__dirname, 'media/fluvax-workbench.png'),
+    x: imgX, y: imgY, w: imgW, h: imgH
+  });
+  const rx = imgX + imgW + 0.24, rw = L + CW - rx;
+  tx(s, '24 / 24', { x: rx, y: imgY + 0.04, w: rw, h: 0.62, fontSize: 36, bold: true, fontFace: HEAD, color: INK });
+  tx(s, '条已审核记录', { x: rx, y: imgY + 0.68, w: rw, h: 0.30, fontSize: 13, color: GREY_D });
+  rule(s, rx, imgY + 1.12, rw, RULEC, 1);
+  tx(s, 'fluevidence-v1.1', { x: rx, y: imgY + 1.30, w: rw, h: 0.34, fontSize: 16, bold: true, fontFace: HEAD, color: INK });
+  tx(s, '锁定快照 · 上版 fluevidence-v1', { x: rx, y: imgY + 1.66, w: rw, h: 0.30, fontSize: 12, color: GREY_D });
+  rule(s, rx, imgY + 2.10, rw, RULEC, 1);
+  tx(s, '只读已审核材料', { x: rx, y: imgY + 2.28, w: rw, h: 0.34, fontSize: 16, bold: true, fontFace: HEAD, color: INK });
+  tx(s, '全部条目可逐条追溯来源', { x: rx, y: imgY + 2.64, w: rw, h: 0.30, fontSize: 12, color: GREY_D });
+  rule(s, rx, imgY + 3.08, rw, RULEC, 1);
+  tx(s, '表列与状态', { x: rx, y: imgY + 3.26, w: rw, h: 0.34, fontSize: 16, bold: true, fontFace: HEAD, color: INK });
+  tx(s, '标识、题名、等级、接入时间与审阅状态；可见行均为 T3 同行评议题名、已审核。', { x: rx, y: imgY + 3.62, w: rw, h: 0.90, fontSize: 12, color: GREY_D, lineSpacingMultiple: 1.25 });
+  note(s, '界面：FluVax-Evidence 证据工作台锁定快照页，离线演示数据，版本 fluevidence-v1.1。');
+  s.addNotes('界面来源：FluVax-Evidence 证据工作台锁定快照表，浅色主题 1440×900，文件 fluvax-light-desktop-1440.png。无深色截图。不替换第 6 页条形图或第 10 页对照表。');
+}
+
+const BUILDERS = [s01, s02, s03, s04, s05, s06, s06a, s07, s08, s09, s10, s11, s12, s13, s14, s15];
 
 function build() {
   const pptx = new PptxGenJS();

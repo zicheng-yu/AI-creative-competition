@@ -25,7 +25,7 @@ function grid(s, o) {
 
 // ===== 9 red lights
 {
-  const s = pres.addSlide(); chrome(s, 9, '03 技术路线 · 四类合规', '来源：项目计划书 §3.4、§9；佐证材料 表 3、表 5、表 6');
+  const s = pres.addSlide(); chrome(s, 10, '03 技术路线 · 四类合规', '来源：项目计划书 §3.4、§9；佐证材料 表 3、表 5、表 6');
   title(s, ['四类红灯沿网表落到器件：', ['5 次真阳性'], '，7 张标准图 0 误报'], '每条告警附条文编号、来源和摘要；黄灯（证据不足或余量偏低）单列，不计入红灯');
   const cols = [{ w: 1.55, bold: true }, { w: 1.85, color: C.grey }, { w: 3.35 }, { w: 0.6, align: 'center', num: true }, { w: 0.6, align: 'center', num: true }, { w: 0.6, align: 'center', num: true }];
   const rows = [
@@ -56,7 +56,7 @@ function grid(s, o) {
 
 // ===== 10 interaction + revision
 {
-  const s = pres.addSlide(); chrome(s, 10, '04 交互与清单 · 定位与复检', '来源：项目计划书 §3.5、§4、§9；佐证材料 §3');
+  const s = pres.addSlide(); chrome(s, 11, '04 交互与清单 · 定位与复检', '来源：项目计划书 §3.5、§4、§9；佐证材料 §3');
   title(s, ['点选一处，图纸、网表、告警同时定位；改完即复检，红灯 ', ['1 → 0']], '工程师在原图上确认告警和清单，设计签发仍由工厂完成');
   // shared-id diagram
   kick(s, '同一器件编号贯穿三处', 0.5, 1.95, 5);
@@ -101,7 +101,7 @@ function grid(s, o) {
 
 // ===== 11 BOM
 {
-  const s = pres.addSlide(); chrome(s, 11, '04 交互与清单 · 物料清单', '来源：项目计划书 §3.3、§4、§6、§8；佐证材料 表 2');
+  const s = pres.addSlide(); chrome(s, 12, '04 交互与清单 · 物料清单', '来源：项目计划书 §3.3、§4、§6、§8；佐证材料 表 2');
   title(s, ['每个采购锚点一条明细：严格明细 ', ['96.92%'], '，可筛选、可导出'], '交付物是可筛选、可导出的清单，以及落到器件的条文摘要；报价人员继续用原有表格和签批');
   // field header
   kick(s, '明细字段', 0.5, 1.95, 4);
@@ -138,7 +138,7 @@ function grid(s, o) {
 
 // ===== 12 benchmark
 {
-  const s = pres.addSlide(); chrome(s, 12, '05 冻结评测 · 数据集', '来源：佐证材料 §1 表 1、表 7、摘要、附录');
+  const s = pres.addSlide(); chrome(s, 13, '05 冻结评测 · 数据集', '来源：佐证材料 §1 表 1、表 7、摘要、附录');
   title(s, ['ElectroBench-JS v1.0.0：', ['14 张'], '冻结图、', ['345 个'], '符号实例、40/40 类'], '每张图的矢量、PDF、光栅和标注同源；模糊与倾斜只有光栅和标注');
   const rows = [['编号', '子集', '内容', '缺陷真值'],
     ['EBJS-P-GGD-001', '一次', 'GGD', 0], ['EBJS-P-MNS-002', '一次', 'MNS', 0], ['EBJS-P-GCS-003', '一次', 'GCS', 0], ['EBJS-P-KYN-004', '一次', 'KYN28', 0],

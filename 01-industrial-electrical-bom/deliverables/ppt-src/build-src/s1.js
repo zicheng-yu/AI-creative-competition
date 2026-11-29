@@ -44,10 +44,10 @@ const SRC1 = '来源：项目计划书 摘要、表 1；佐证材料 表 2、表
   const items = [
     ['01', '核心成绩', '主集 11 张越过两条赛题门槛', '03'],
     ['02', '问题与场景', '成套柜报价与来图初审的难点在网表', '04'],
-    ['03', '技术路线', '四层架构 · 三种来图 · 端口追线 · 四类红灯', '05–09'],
-    ['04', '交互与清单', '共用器件编号的定位、修订复检与导出', '10–11'],
-    ['05', '冻结评测', 'ElectroBench-JS v1.0.0、基线与消融、退化图', '12–14'],
-    ['06', '部署与试点', '内网单机部署、三步试点与验收读数', '15–16'],
+    ['03', '技术路线', '四层架构 · 三种来图 · 端口追线 · 四类红灯', '05–10'],
+    ['04', '交互与清单', '共用器件编号的定位、修订复检与导出', '11–12'],
+    ['05', '冻结评测', 'ElectroBench-JS v1.0.0、基线与消融、退化图', '13–15'],
+    ['06', '部署与试点', '内网单机部署、三步试点与验收读数', '16–17'],
   ];
   items.forEach((it, i) => {
     const y = 2.0 + i * 0.8;
@@ -279,9 +279,42 @@ const SRC1 = '来源：项目计划书 摘要、表 1；佐证材料 表 2、表
   });
 }
 
+
+// ===== 8 workbench (inserted)
+{
+  const s = pres.addSlide(); chrome(s, 8, '03 技术路线 · 审图工作台', '界面：ElectronicBOM 审图工作台 · 样例低压配电柜 GGD');
+  title(s, ['审图工作台：原图、回路拓扑与 Copilot 同屏'], '低压配电柜 GGD 样例 · 24 个器件、23 条连线；点选 QF1 后图纸与拓扑同时定位');
+  const ix = 0.5, iy = 1.80, iw = 8.16, ih = 5.10;
+  R(s, ix - 0.02, iy - 0.02, iw + 0.04, ih + 0.04, null, C.rule);
+  s.addImage({
+    path: '/workspace/slides/electronicbom-foVHd2/assets/electrical-light-desktop-1440.png',
+    x: ix, y: iy, w: iw, h: ih
+  });
+  const rx = 8.88, rw = 3.953;
+  kick(s, '同屏三栏', rx, 1.80, rw);
+  const bits = [
+    ['原图', '低压配电柜 GGD 一次系统图，QF1 在进线侧高亮'],
+    ['回路拓扑', '23 条连线；QF1 上游 1、下游 22'],
+    ['审图 Copilot', '查回路、查级差、把旧型号替换为新型号']
+  ];
+  bits.forEach((b, i) => {
+    const y = 2.14 + i * 0.92;
+    R(s, rx, y, 0.08, 0.72, C.red);
+    T(s, b[0], { x: rx + 0.22, y, w: rw - 0.22, h: 0.30, fontSize: 14, bold: true });
+    T(s, b[1], { x: rx + 0.22, y: y + 0.30, w: rw - 0.22, h: 0.48, fontSize: 12, color: C.grey });
+    if (i < 2) L(s, rx, y + 0.84, rw, 0, C.rule, 0.5);
+  });
+  R(s, rx, 4.95, rw, 1.95, C.ink);
+  kick(s, '当前选中', rx + 0.22, 5.08, rw - 0.4, 'F3A6A9');
+  T(s, 'QF1', { x: rx + 0.22, y: 5.36, w: rw - 0.44, h: 0.48, fontFace: N, fontSize: 28, color: C.white });
+  T(s, 'EB-ACB-630/630', { x: rx + 0.22, y: 5.86, w: rw - 0.44, h: 0.30, fontSize: 13, bold: true, color: C.white });
+  T(s, 'In=630A 3P  Icu=50kA', { x: rx + 0.22, y: 6.16, w: rw - 0.44, h: 0.28, fontSize: 12, color: 'C8C8C8' });
+  T(s, '上游 1  ·  下游 22', { x: rx + 0.22, y: 6.46, w: rw - 0.44, h: 0.28, fontSize: 12, color: 'C8C8C8' });
+}
+
 // ===== 8 tracing vs naive
 {
-  const s = pres.addSlide(); chrome(s, 8, '03 技术路线 · 追线消融', '来源：项目计划书 §5 创新点、§6；佐证材料 表 5、表 6');
+  const s = pres.addSlide(); chrome(s, 9, '03 技术路线 · 追线消融', '来源：项目计划书 §5 创新点、§6；佐证材料 表 5、表 6');
   title(s, ['完整追线比“就近连端口”：无向边 F1 高 ', ['31.69 个百分点']], '同一 11 张主集、同一评分口径，只换连线方法');
   R(s, 0.5, 1.95, 4.1, 4.85, C.red);
   T(s, '无向边 F1 提升', { x: 0.75, y: 2.15, w: 3.6, h: 0.35, fontSize: 14, bold: true, color: C.white });
